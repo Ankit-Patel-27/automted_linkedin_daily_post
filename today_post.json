@@ -1,18 +1,18 @@
 {
-  "text": "Data Engineering Strategy: Prioritising Data Quality in PySpark Jobs\n\n#DataEngineering #LearnInPublic #TechEducation #DataPlatform  #PySpark #ApacheSpark #BigData",
-  "format_type": "concept_explainer",
-  "domain": "PySpark",
-  "topic": "PySpark broadcast joins - when and how to use them",
-  "date": "2026-11-21",
+  "text": "The real conundrum: Choosing between Databricks and Apache Airflow for your data pipelines.\n\n#DataEngineering #DataPlatform #HealthcareData #TechLeadership  #Databricks #DeltaLake #ApacheSpark",
+  "format_type": "insight",
+  "domain": "Databricks",
+  "topic": "Databricks Workflows vs Apache Airflow - when to use which",
+  "date": "2026-11-23",
   "model_used": "allam-2-7b",
-  "hashtags": "#DataEngineering #LearnInPublic #TechEducation #DataPlatform  #PySpark #ApacheSpark #BigData",
+  "hashtags": "#DataEngineering #DataPlatform #HealthcareData #TechLeadership  #Databricks #DeltaLake #ApacheSpark",
   "infographic": {
-    "title": "PYSPARK BROADCAST JOINS",
-    "subtitle": "A practical look for data engineers working with PySpark",
-    "badge": "PY",
+    "title": "DATABRICKS WORKFLOWS VS APACHE AIRFLOW",
+    "subtitle": "A practical look for data engineers working with Databricks",
+    "badge": "DBX",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL PYSPARK WORKFLOW",
+    "pipeline_heading": "A REAL DATABRICKS WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,19 +27,19 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Extract",
+        "label": "Raw Data",
         "icon": "database"
       },
       {
-        "label": "Transform",
+        "label": "Bronze",
         "icon": "gear"
       },
       {
-        "label": "Optimize",
+        "label": "Silver",
         "icon": "refresh"
       },
       {
-        "label": "Load",
+        "label": "Gold",
         "icon": "chart"
       }
     ],
@@ -66,9 +66,9 @@
       }
     ],
     "simple_words_chain": [
-      "PySpark",
+      "Databricks",
       "Reliable Data"
     ]
   },
-  "raw_llm": "{\n\"hashtags\": [\"#DataEngineering\", \"#LearnInPublic\", \"#TechEducation\", \"#DataPlatform\", \"#PySpark\", \"#ApacheSpark\", \"#BigData\"],\n\"tagline\": \"Streamline data processing with PySpark & Apache Spark: Boosting data quality for better insights.\",\n\"mindset_before\": \"Engineers often overlook quality checkpoints in PySpark jobs.\",\n\"mindset_after\": \"Senior engineers prioritize data quality in PySpark pipelines.\",\n\"problem_heading\": \"Data Integrity Issues in PySpark Jobs\",\n\"problem_points\": [\n  \"Old PySpark jobs lack quality checks.\",\n  \"Approaches unnecessarily slow processing\",\n  \"Quality issues lead to unreliable insights.\",\n  \"Lack of quality monitoring causes resource waste.\"\n],\n\"solution_heading\": \"Crafting Quality in PySpark Jobs\",\n\"solution_steps\": [\n  \"Incorporate PySpark's PySpark Data Quality Checkpoints.\",\n  \"Use Apache Spark's AlterEgo for quality monitoring.\",\n  \"Integrate with AWS Glue data pipelines.\",\n  \"Perform end-to-end data quality checks.\"\n],\n\"takeaway\": \"Great data quality = Great data-driven insights.\",\n\"icon\": \"lock\",\n\"title\": \"Data Engineering Strategy: Prioritizing Data Quality in PySpark Jobs\",\n\"section_icons\": [\"gear\", \"lock\", \"lock\", \"arrow_forward\", \"arrow_forward\"]\n}\n\nTo ensure reliable and efficient data processing pipeline, prioritise data quality checks by leveraging PySpark and AWS Glue. Here's how senior engineers tackle this in real projects: {\n\"post_text\": \"Data Engineering Strategy: Prioritising Data Quality in PySpark Jobs\",\n\"content_type\": \"Infographic\",\n\"section_headers\": [\"Exploring the problem\", \"Crafting a solution\", \"PySpark and AWS Glue\", \"Clients side benefits\"],\n\"pipeline_headers\": [\"Data Integrity Checkpoints\", \"AlterEgo for quality monitoring\", \"AWS Glue data pipelines\", \"Seamless integration\"],\n\"infrastructure_headers\": [\"PySpark Data Quality strategy\", \"AWS Glue for data quality control\", \"Data pipelines efficiency\", \"More trustworthy insights\"],\n\"data_quality_highlights\": [\n  {\"icon\": \"lock\", \"text\": \"Security & Privacy\",\n  \"icon\": \"database\", \"text\": \"Data Source Integrity\",\n  \"icon\": \"wrench\", \"text\": \"Data Engineer Mindset\",\n  \"icon\": \"team\", \"text\": \"Collaboration\",\n  \"icon\": \"bell\", \"text\": \"Alerting\",\n  \"icon\": \"chart\", \"text\": \"Performance Metrics\",\n  \"icon\": \"gear\", \"text\": \"CI/CD integration\"],\n\"pySpark_data_quality_icons\": [{\"icon\": \"lock\", \"text\": \"Security & Privacy\",\n    \"icon\": \"database\", \"text\": \"Data Source Integrity\",\n    \"icon\": \"wrench\", \"text\": \"Data Engineer Mindset\",\n    \"icon\": \"team\", \"text\": \"Collaboration\",\n    \"icon\": \"bell\", \"text\": \"Alerting\",\n    \"icon\": \"chart\", \"text\": \"Performance Metrics\",\n    \"icon\": \"gear\", \"text\": \"CI/CD integration\"],\n\"AWS_Glue_data_quality_icons\": [{\"icon\": \"lock\", \"text\": \"Security & Privacy\",\n  \"icon\": \"database\", \"text\": \"Data Source Integrity\",\n  \"icon\": \"wrench\", \"text\": \"Data Engineer Mindset\",\n  \"icon\": \"team\", \"text\": \"Collaboration\",\n  \"icon\": \"bell\", \"text\": \"Alerting\",\n  \"icon\": \"chart\", \"text\": \"Performance Metrics\",\n  \"icon\": \"gear\", \"text\": \"CI/CD integration\",\n\"infrastructure\": {\n  \"icon\":\"cloud\",\"text\":\"Infrastructure integration\",\n  \"icon\":\"magic_wand\",\"text\":\"Data Quality Elements\",\n  \"icon\":\"database\",\"text\":\"Data Science Methodologies\",\n  \"icon\":\"team\",\"text\":\"Collaboration mindset\",\n  \"icon\":\"alerting\",\"text\":\"alerts in real-time\",\n  \"icon\":\"performance_metrics\",\"text\":\"Metrics for success\",\n  \"icon\":\"integration\",\"text\":\"Continuous Integration & Deployment actions\",\n  \"icon\":\"glue_data_quality_infographic\":\"Infrastructure and CI/CD\",\n  \"icon\":\"data_engineering\":\"QA and data quality assurance\",\n    \"icon\":\"database\":\"Continuous Integration\",\n   \"icon\":\"datascience\":\"Methodologies for industry-grade insights\",\n  \"icon\":\"team\":\"Connecting engineers\",\n   \"icon\":\"alerting\":\"Real-time data quality assurance\",\n   \"icon\":\"PerformanceMetrics\":\"In-depth performance measurements\",\n   \"icon\":\"integration\":\"CI/CD pipelines built\",\n  \"icon\":\"glue\":\"QA and data quality assurance\",\n  \"icon\":\"data_engineering\":\"Quality Control\",\n  \"icon\":\"database\":\"Continuous Automation\",\n  \"icon\":\"datascience\":\"Collaboration practices\",\n   \"icon\":\"team\":\"Integration and QA\",\n  \"icon\":\"alerting\":\"Data Quality Assurance\",\n   \"icon\":\"Performance Metrics\":\"Data Engineering best practices\",\n  \"icon\":\"integration\":\"Data Quality Solution\",\n  \"icon\":\"glue\":\"Continuous Quality Improvement\",\n  \"icon\":\"data_engineering\":\"Quality Control Framework\",\n  \"icon\":\"datascience\":\"QA and Data Quality Assurance\",\n  \"icon\":\"team\":\"Connection & QA in actionable insights\",\n  \"icon\":\"alerting\":\"Data Quality Assurance with CI/CD\",\n  \"icon\":\"Performance Metrics\":\"Data Engineering strategy\",\n  \"icon\":\"integration\":\"Framework for continuous improvement\",\n  \"icon\":\"glue\":\"Data Quality Improvement tools\",\n  \"icon\":\"data_engineering\":\"Quality Control for data-driven insights\",\n  \"icon\":\"datascience\":\"Data Quality Solution methodology\",\n  \"icon\":\"team\":\"Connection and QA"
+  "raw_llm": "LinkedIn Profile Post:\n\nData engineers in the real world face a conundrum: Databricks vs. Apache Airflow. Don't be stuck with naive choices. In this post, I share a Data Engineering mindset that leads to reliable pipelines. \n\nHashtags: #DataEngineering #DataPlatform #HealthcareData #TechLeadership #Databricks #DeltaLake #ApacheSpark\n\n---\n{\n  \"post_text\": \"The real conundrum: Choosing between Databricks and Apache Airflow for your data pipelines.\",\n  \"image_link\": \"An insightful data pipeline comparison.\",\n  \"job_title\": \"Leading a reliable data journey.\",\n  \"industry\": \"Healthcare / Biotech, Data Engineering.\",\n  \"location\": \"Data Platforms in the cloud.\",\n  \"tagline\": \"Finding the right tools for your data team.\",\n  \"image_caption\": \"Databricks Workflows vs Apache Airflow - unraveling the conundrum.\",\n  \"in_practice_heading\": \"Data Engineering in action.\",\n  \"simplified_heading\": \"Deciding between Databricks and Apache Airflow.\",\n  \"infographic\": {\n    \"problem_heading\": \"Conundrum of reliable data pipelines.\",\n    \"pipeline_before\": \"In data pipelines you build and configure.\",\n    \"tool_before\": \"Choosing Databricks or Apache Airflow.\",\n    \"pitfall_before\": \"Misguided decisions.\",\n    \"data_before\": \"Unfortunately, the real-world choice.\",\n    \"comparison\": \"Databricks vs. Apache Airflow.\",\n    \"problem\": \"So, when should you use each? AWS Glue, also known as Glue Databricks, vs. Apache Airflow? \",\n    \"key_takeaway\": [\n      {\n       \"text\": \"Understand the practical distinction between these platforms.\",\n       \"icon\": \"check\"\n     },\n     {\n       \"text\": \"Use the right tool for the right job.\",\n       \"icon\": \"check\"\n     },\n     {\n       \"text\": \"Make pipelines resilient.\",\n       \"icon\": \"databricks\"\n     },\n     {\n      \"text\": \"Realise the challenges.\",\n      \"icon\": \"databricks\"\n     },\n     {\n       \"text\": \"Practical examples to guide your work.\",\n       \"icon\": \"databricks\"\n  }\n  ],\n  \"why_this_matters\": \"Building modern data pipelines requires an informed decision.\",\n  \"skills_developed\": \"Data Engineering & Decision Making\",\n  \"data_points\": [\n    {\n      \"text\": \"Data Engineering insights\",\n      \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Cloud pipeline architecture\",\n     \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Integrating platforms\",\n     \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Choosing the right tool for each task\",\n     \"icon\": \"databricks\"\n    },\n    {\n      \"text\": \"Comparing pipelines\",\n     \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Making pipelines resilient\",\n      \"icon\": \"airflow\" // placeholder for the above Databricks icon in case it's not available\n    },\n    {\n     \"text\": \"Addressing tool selection challenges\",\n      \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n    },\n    {\n     \"text\": \"Real-world examples\",\n        \"icon\": \"data-engineering\"\n  } // placeholder for the above Databricks icon in case it's not available\n  }\n\n  }\n\n  {\n  \"text\": \"The crucial takeaway\",\n  \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n  }\n  }\n\n  {\n  \"text\": \"Data Engineering meets data quality\",\n  \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n  }\n\n  }\n  {\n  \"text\": \"20+10+20\",\n  \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n  }\n  }\n  }\n  {\n  \"text\": \"Achieving data resilience\",\n  \"icon\": \"data-engineering\" // placeholder for the above Data Engineering icon in case it's not available\n  }\n  }\n  } \n{\n  \"text\": \"Databricks & Airflow\",\n  \"icon\": \"data-engineering\" // placeholder for the above Data Engineering icon in case it's not available\n}\n}\n}{\n{\n\"text\": \"Lessons learned\",\n\"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n}{\n}{\n{\n  \"text\": \"How Data Engineering helps\",\n  \"icon\": \"data-engineering\" // placeholder for the above Data Engineering icon in case it's not available\n},\n\"}\n}"
 }

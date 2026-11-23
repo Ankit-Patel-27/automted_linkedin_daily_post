@@ -1,11 +1,5 @@
 [
   {
-    "type": "achievement",
-    "domain": "pyspark",
-    "topic": "Caching and persistence in Spark \u2014 .cache() vs .persist()",
-    "date": "2026-08-17"
-  },
-  {
     "type": "myth_vs_reality",
     "domain": "databricks",
     "topic": "Databricks Workflows vs Apache Airflow \u2014 when to use which",
@@ -238,5 +232,11 @@
     "domain": "pyspark",
     "topic": "PySpark broadcast joins - when and how to use them",
     "date": "2026-11-21"
+  },
+  {
+    "type": "insight",
+    "domain": "databricks",
+    "topic": "Databricks Workflows vs Apache Airflow - when to use which",
+    "date": "2026-11-23"
   }
 ]

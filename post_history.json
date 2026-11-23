@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-06-27",
-    "post_id": "urn:li:share:7476497780556099584",
-    "format_type": "open_to_work",
-    "domain": "Databricks",
-    "had_image": true,
-    "preview": "I'm Ankit Patel, a seasoned Lead Data Engineer with 5 years of experience, and I'm excited to explore new opportunities ..."
-  },
-  {
     "date": "2026-06-28",
     "post_id": "urn:li:share:7476866092120870913",
     "format_type": "insight",
@@ -718,5 +710,13 @@
     "domain": "PySpark",
     "had_image": true,
     "preview": "Data Engineering Strategy: Prioritising Data Quality in PySpark Jobs\n\n#DataEngineering #LearnInPublic #TechEducation #Da..."
+  },
+  {
+    "date": "2026-11-23",
+    "post_id": "urn:li:share:7530550938567348224",
+    "format_type": "insight",
+    "domain": "Databricks",
+    "had_image": true,
+    "preview": "The real conundrum: Choosing between Databricks and Apache Airflow for your data pipelines.\n\n#DataEngineering #DataPlatf..."
   }
 ]

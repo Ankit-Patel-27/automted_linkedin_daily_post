@@ -1,18 +1,18 @@
 {
-  "text": "The real conundrum: Choosing between Databricks and Apache Airflow for your data pipelines.\n\n#DataEngineering #DataPlatform #HealthcareData #TechLeadership  #Databricks #DeltaLake #ApacheSpark",
-  "format_type": "insight",
-  "domain": "Databricks",
-  "topic": "Databricks Workflows vs Apache Airflow - when to use which",
-  "date": "2026-11-23",
-  "model_used": "allam-2-7b",
-  "hashtags": "#DataEngineering #DataPlatform #HealthcareData #TechLeadership  #Databricks #DeltaLake #ApacheSpark",
+  "text": "",
+  "format_type": "tip",
+  "domain": "AWS",
+  "topic": "Amazon Redshift performance tuning for healthcare analytics",
+  "date": "2026-11-25",
+  "model_used": "openai/gpt-oss-120b",
+  "hashtags": "#DataEngineering #TechTips #LearnInPublic #DataPlatform  #AWS #CloudEngineering #AWSCloud",
   "infographic": {
-    "title": "DATABRICKS WORKFLOWS VS APACHE AIRFLOW",
-    "subtitle": "A practical look for data engineers working with Databricks",
-    "badge": "DBX",
+    "title": "AMAZON REDSHIFT PERFORMANCE TUNING FOR HEALTHCARE ANALYTICS",
+    "subtitle": "A practical look for data engineers working with AWS",
+    "badge": "AWS",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL DATABRICKS WORKFLOW",
+    "pipeline_heading": "A REAL AWS WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,19 +27,23 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Raw Data",
+        "label": "Amazon S3",
         "icon": "database"
       },
       {
-        "label": "Bronze",
+        "label": "Lambda",
         "icon": "gear"
       },
       {
-        "label": "Silver",
+        "label": "Glue",
         "icon": "refresh"
       },
       {
-        "label": "Gold",
+        "label": "Redshift",
+        "icon": "database"
+      },
+      {
+        "label": "Analytics",
         "icon": "chart"
       }
     ],
@@ -66,9 +70,9 @@
       }
     ],
     "simple_words_chain": [
-      "Databricks",
+      "AWS",
       "Reliable Data"
     ]
   },
-  "raw_llm": "LinkedIn Profile Post:\n\nData engineers in the real world face a conundrum: Databricks vs. Apache Airflow. Don't be stuck with naive choices. In this post, I share a Data Engineering mindset that leads to reliable pipelines. \n\nHashtags: #DataEngineering #DataPlatform #HealthcareData #TechLeadership #Databricks #DeltaLake #ApacheSpark\n\n---\n{\n  \"post_text\": \"The real conundrum: Choosing between Databricks and Apache Airflow for your data pipelines.\",\n  \"image_link\": \"An insightful data pipeline comparison.\",\n  \"job_title\": \"Leading a reliable data journey.\",\n  \"industry\": \"Healthcare / Biotech, Data Engineering.\",\n  \"location\": \"Data Platforms in the cloud.\",\n  \"tagline\": \"Finding the right tools for your data team.\",\n  \"image_caption\": \"Databricks Workflows vs Apache Airflow - unraveling the conundrum.\",\n  \"in_practice_heading\": \"Data Engineering in action.\",\n  \"simplified_heading\": \"Deciding between Databricks and Apache Airflow.\",\n  \"infographic\": {\n    \"problem_heading\": \"Conundrum of reliable data pipelines.\",\n    \"pipeline_before\": \"In data pipelines you build and configure.\",\n    \"tool_before\": \"Choosing Databricks or Apache Airflow.\",\n    \"pitfall_before\": \"Misguided decisions.\",\n    \"data_before\": \"Unfortunately, the real-world choice.\",\n    \"comparison\": \"Databricks vs. Apache Airflow.\",\n    \"problem\": \"So, when should you use each? AWS Glue, also known as Glue Databricks, vs. Apache Airflow? \",\n    \"key_takeaway\": [\n      {\n       \"text\": \"Understand the practical distinction between these platforms.\",\n       \"icon\": \"check\"\n     },\n     {\n       \"text\": \"Use the right tool for the right job.\",\n       \"icon\": \"check\"\n     },\n     {\n       \"text\": \"Make pipelines resilient.\",\n       \"icon\": \"databricks\"\n     },\n     {\n      \"text\": \"Realise the challenges.\",\n      \"icon\": \"databricks\"\n     },\n     {\n       \"text\": \"Practical examples to guide your work.\",\n       \"icon\": \"databricks\"\n  }\n  ],\n  \"why_this_matters\": \"Building modern data pipelines requires an informed decision.\",\n  \"skills_developed\": \"Data Engineering & Decision Making\",\n  \"data_points\": [\n    {\n      \"text\": \"Data Engineering insights\",\n      \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Cloud pipeline architecture\",\n     \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Integrating platforms\",\n     \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Choosing the right tool for each task\",\n     \"icon\": \"databricks\"\n    },\n    {\n      \"text\": \"Comparing pipelines\",\n     \"icon\": \"databricks\"\n    },\n    {\n     \"text\": \"Making pipelines resilient\",\n      \"icon\": \"airflow\" // placeholder for the above Databricks icon in case it's not available\n    },\n    {\n     \"text\": \"Addressing tool selection challenges\",\n      \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n    },\n    {\n     \"text\": \"Real-world examples\",\n        \"icon\": \"data-engineering\"\n  } // placeholder for the above Databricks icon in case it's not available\n  }\n\n  }\n\n  {\n  \"text\": \"The crucial takeaway\",\n  \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n  }\n  }\n\n  {\n  \"text\": \"Data Engineering meets data quality\",\n  \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n  }\n\n  }\n  {\n  \"text\": \"20+10+20\",\n  \"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n  }\n  }\n  }\n  {\n  \"text\": \"Achieving data resilience\",\n  \"icon\": \"data-engineering\" // placeholder for the above Data Engineering icon in case it's not available\n  }\n  }\n  } \n{\n  \"text\": \"Databricks & Airflow\",\n  \"icon\": \"data-engineering\" // placeholder for the above Data Engineering icon in case it's not available\n}\n}\n}{\n{\n\"text\": \"Lessons learned\",\n\"icon\": \"databricks\" // placeholder for the above Databricks icon in case it's not available\n}{\n}{\n{\n  \"text\": \"How Data Engineering helps\",\n  \"icon\": \"data-engineering\" // placeholder for the above Data Engineering icon in case it's not available\n},\n\"}\n}"
+  "raw_llm": ""
 }

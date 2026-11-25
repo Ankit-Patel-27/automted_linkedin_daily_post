@@ -1,33 +1,21 @@
 {
-  "generated_date": "2026-11-23",
+  "generated_date": "2026-11-25",
   "posts_analysed": 16,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
-  "best_format": "insight",
+  "best_format": "tip",
   "format_avg_scores": {
-    "insight": 0.0,
     "tip": 0.0,
     "project_spotlight": 0.0,
     "industry_take": 0.0,
     "myth_vs_reality": 0.0,
     "concept_explainer": 0.0,
     "open_to_work": 0.0,
+    "insight": 0.0,
     "achievement": 0.0
   },
   "posts": [
-    {
-      "date": "2026-10-25",
-      "post_id": "urn:li:share:7519998231901130753",
-      "format_type": "insight",
-      "domain": "SQL / Analytics Engineering",
-      "had_image": true,
-      "preview": "...",
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "impressions": 0
-    },
     {
       "date": "2026-10-27",
       "post_id": "urn:li:share:7520726835559813121",
@@ -203,6 +191,18 @@
       "domain": "Databricks",
       "had_image": true,
       "preview": "The real conundrum: Choosing between Databricks and Apache Airflow for your data pipelines.\n\n#DataEngineering #DataPlatf...",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-11-25",
+      "post_id": "urn:li:share:7531290466848501760",
+      "format_type": "tip",
+      "domain": "AWS",
+      "had_image": true,
+      "preview": "...",
       "likes": 0,
       "comments": 0,
       "shares": 0,

@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-06-28",
-    "post_id": "urn:li:share:7476866092120870913",
-    "format_type": "insight",
-    "domain": "PySpark",
-    "had_image": true,
-    "preview": "**PySpark window functions are a game-changer for analyzing time-series healthcare data!**\n\nAs a data engineer, I've wor..."
-  },
-  {
     "date": "2026-06-29",
     "post_id": "urn:li:share:7477236570492940288",
     "format_type": "achievement",
@@ -718,5 +710,13 @@
     "domain": "Databricks",
     "had_image": true,
     "preview": "The real conundrum: Choosing between Databricks and Apache Airflow for your data pipelines.\n\n#DataEngineering #DataPlatf..."
+  },
+  {
+    "date": "2026-11-25",
+    "post_id": "urn:li:share:7531290466848501760",
+    "format_type": "tip",
+    "domain": "AWS",
+    "had_image": true,
+    "preview": "..."
   }
 ]

@@ -1,11 +1,5 @@
 [
   {
-    "type": "myth_vs_reality",
-    "domain": "databricks",
-    "topic": "Databricks Workflows vs Apache Airflow \u2014 when to use which",
-    "date": "2026-08-23"
-  },
-  {
     "type": "insight",
     "domain": "aws",
     "topic": "AWS Glue Catalog as a central metadata store",
@@ -238,5 +232,11 @@
     "domain": "databricks",
     "topic": "Databricks Workflows vs Apache Airflow - when to use which",
     "date": "2026-11-23"
+  },
+  {
+    "type": "tip",
+    "domain": "aws",
+    "topic": "Amazon Redshift performance tuning for healthcare analytics",
+    "date": "2026-11-25"
   }
 ]

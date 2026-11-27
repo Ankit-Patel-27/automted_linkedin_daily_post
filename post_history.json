@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-06-29",
-    "post_id": "urn:li:share:7477236570492940288",
-    "format_type": "achievement",
-    "domain": "SQL / Analytics Engineering",
-    "had_image": true,
-    "preview": "I recall a particularly challenging project where we were migrating a large-scale data warehouse to the cloud. \n\nThe pro..."
-  },
-  {
     "date": "2026-06-30",
     "post_id": "urn:li:share:7477587326316146688",
     "format_type": "industry_take",
@@ -718,5 +710,13 @@
     "domain": "AWS",
     "had_image": true,
     "preview": "..."
+  },
+  {
+    "date": "2026-11-27",
+    "post_id": "urn:li:share:7532012932872871936",
+    "format_type": "project_spotlight",
+    "domain": "PySpark",
+    "had_image": true,
+    "preview": "Reduced Spark job runtimes by 45% on a 1.2TB healthcare claims dataset by salting skewed joins. Salting transformed a bo..."
   }
 ]

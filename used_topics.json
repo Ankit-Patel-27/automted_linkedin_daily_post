@@ -1,11 +1,5 @@
 [
   {
-    "type": "insight",
-    "domain": "aws",
-    "topic": "AWS Glue Catalog as a central metadata store",
-    "date": "2026-08-24"
-  },
-  {
     "type": "tip",
     "domain": "pyspark",
     "topic": "PySpark structured streaming for near-real-time pipelines",
@@ -238,5 +232,11 @@
     "domain": "aws",
     "topic": "Amazon Redshift performance tuning for healthcare analytics",
     "date": "2026-11-25"
+  },
+  {
+    "type": "project_spotlight",
+    "domain": "pyspark",
+    "topic": "Avoiding data skew in PySpark with salting techniques",
+    "date": "2026-11-27"
   }
 ]

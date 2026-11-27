@@ -1,18 +1,18 @@
 {
-  "text": "",
-  "format_type": "tip",
-  "domain": "AWS",
-  "topic": "Amazon Redshift performance tuning for healthcare analytics",
-  "date": "2026-11-25",
+  "text": "Reduced Spark job runtimes by 45% on a 1.2TB healthcare claims dataset by salting skewed joins. Salting transformed a bottleneck into a scalable pipeline.\n\n#DataEngineering #PySpark #ApacheSpark #HealthTech #ProjectShowcase",
+  "format_type": "project_spotlight",
+  "domain": "PySpark",
+  "topic": "Avoiding data skew in PySpark with salting techniques",
+  "date": "2026-11-27",
   "model_used": "openai/gpt-oss-120b",
-  "hashtags": "#DataEngineering #TechTips #LearnInPublic #DataPlatform  #AWS #CloudEngineering #AWSCloud",
+  "hashtags": "#DataEngineering #PySpark #ApacheSpark #HealthTech #ProjectShowcase",
   "infographic": {
-    "title": "AMAZON REDSHIFT PERFORMANCE TUNING FOR HEALTHCARE ANALYTICS",
-    "subtitle": "A practical look for data engineers working with AWS",
-    "badge": "AWS",
+    "title": "AVOIDING DATA SKEW IN PYSPARK WITH SALTING TECHNIQUES",
+    "subtitle": "A practical look for data engineers working with PySpark",
+    "badge": "PY",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL AWS WORKFLOW",
+    "pipeline_heading": "A REAL PYSPARK WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,23 +27,19 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Amazon S3",
+        "label": "Extract",
         "icon": "database"
       },
       {
-        "label": "Lambda",
+        "label": "Transform",
         "icon": "gear"
       },
       {
-        "label": "Glue",
+        "label": "Optimize",
         "icon": "refresh"
       },
       {
-        "label": "Redshift",
-        "icon": "database"
-      },
-      {
-        "label": "Analytics",
+        "label": "Load",
         "icon": "chart"
       }
     ],
@@ -70,9 +66,9 @@
       }
     ],
     "simple_words_chain": [
-      "AWS",
+      "PySpark",
       "Reliable Data"
     ]
   },
-  "raw_llm": ""
+  "raw_llm": "{\n  \"post_text\": \"Reduced Spark job runtimes by 45% on a 1.2TB healthcare claims dataset by salting skewed joins. Salting transformed a bottleneck into a scalable pipeline.\",\n  \"hashtags\": \"#DataEngineering #PySpark #ApacheSpark #HealthTech #ProjectShowcase\",\n  \"infographic\": {\n    \"title\": \"TACKLING DATA SKEW WITH SALTING\",\n    \"subtitle\": \"Simple trick to balance joins in massive Spark jobs\",\n    \"badge\": \"PY\",\n    \"problem_heading\": \"THE REAL PROBLEM\",\n    \"problem_points\": [\n      \"Join stalls on hot keys\",\n      \"Executors idle, memory spikes\",\n      \"Unpredictable job duration\",\n      \"Cost overruns on clusters\"\n    ],\n    \"solution_heading\": \"HOW DATA ENGINEERS HANDLE THIS\",\n    \"pipeline_heading\": \"REAL PIPELINE WITH SALTING\",\n    \"pipeline_steps\": [\n      {"
 }

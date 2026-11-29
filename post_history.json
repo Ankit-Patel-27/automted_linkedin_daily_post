@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-06-30",
-    "post_id": "urn:li:share:7477587326316146688",
-    "format_type": "industry_take",
-    "domain": "Databricks",
-    "had_image": true,
-    "preview": "As a data engineer in the healthcare space, I've had my fair share of battles with incremental data ingestion. Two popul..."
-  },
-  {
     "date": "2026-07-01",
     "post_id": "urn:li:share:7477954339811155969",
     "format_type": "tip",
@@ -718,5 +710,13 @@
     "domain": "PySpark",
     "had_image": true,
     "preview": "Reduced Spark job runtimes by 45% on a 1.2TB healthcare claims dataset by salting skewed joins. Salting transformed a bo..."
+  },
+  {
+    "date": "2026-11-29",
+    "post_id": "urn:li:share:7532720924928782336",
+    "format_type": "industry_take",
+    "domain": "Databricks",
+    "had_image": true,
+    "preview": "From raw data to dashboards on Healthcare & Biotech data. 7 easy steps for a robust pipeline using Databricks and Delta ..."
   }
 ]

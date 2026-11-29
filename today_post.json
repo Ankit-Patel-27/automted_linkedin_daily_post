@@ -1,18 +1,18 @@
 {
-  "text": "Reduced Spark job runtimes by 45% on a 1.2TB healthcare claims dataset by salting skewed joins. Salting transformed a bottleneck into a scalable pipeline.\n\n#DataEngineering #PySpark #ApacheSpark #HealthTech #ProjectShowcase",
-  "format_type": "project_spotlight",
-  "domain": "PySpark",
-  "topic": "Avoiding data skew in PySpark with salting techniques",
-  "date": "2026-11-27",
-  "model_used": "openai/gpt-oss-120b",
-  "hashtags": "#DataEngineering #PySpark #ApacheSpark #HealthTech #ProjectShowcase",
+  "text": "From raw data to dashboards on Healthcare & Biotech data. 7 easy steps for a robust pipeline using Databricks and Delta Lake, including quality checks. \ud83d\udcc8\ud83d\udc40\n\n#DataEngineering #HealthTech #DataMesh #GenAI #CloudArchitecture  #Databricks #DeltaLake #ApacheSpark",
+  "format_type": "industry_take",
+  "domain": "Databricks",
+  "topic": "End-to-end Databricks Lakehouse architecture, from raw files to dashboards",
+  "date": "2026-11-29",
+  "model_used": "allam-2-7b",
+  "hashtags": "#DataEngineering #HealthTech #DataMesh #GenAI #CloudArchitecture  #Databricks #DeltaLake #ApacheSpark",
   "infographic": {
-    "title": "AVOIDING DATA SKEW IN PYSPARK WITH SALTING TECHNIQUES",
-    "subtitle": "A practical look for data engineers working with PySpark",
-    "badge": "PY",
+    "title": "END-TO-END DATABRICKS LAKEHOUSE ARCHITECTURE, FROM RAW FILES TO DASHBOARDS",
+    "subtitle": "A practical look for data engineers working with Databricks",
+    "badge": "DBX",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL PYSPARK WORKFLOW",
+    "pipeline_heading": "A REAL DATABRICKS WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,19 +27,19 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Extract",
+        "label": "Raw Data",
         "icon": "database"
       },
       {
-        "label": "Transform",
+        "label": "Bronze",
         "icon": "gear"
       },
       {
-        "label": "Optimize",
+        "label": "Silver",
         "icon": "refresh"
       },
       {
-        "label": "Load",
+        "label": "Gold",
         "icon": "chart"
       }
     ],
@@ -66,9 +66,9 @@
       }
     ],
     "simple_words_chain": [
-      "PySpark",
+      "Databricks",
       "Reliable Data"
     ]
   },
-  "raw_llm": "{\n  \"post_text\": \"Reduced Spark job runtimes by 45% on a 1.2TB healthcare claims dataset by salting skewed joins. Salting transformed a bottleneck into a scalable pipeline.\",\n  \"hashtags\": \"#DataEngineering #PySpark #ApacheSpark #HealthTech #ProjectShowcase\",\n  \"infographic\": {\n    \"title\": \"TACKLING DATA SKEW WITH SALTING\",\n    \"subtitle\": \"Simple trick to balance joins in massive Spark jobs\",\n    \"badge\": \"PY\",\n    \"problem_heading\": \"THE REAL PROBLEM\",\n    \"problem_points\": [\n      \"Join stalls on hot keys\",\n      \"Executors idle, memory spikes\",\n      \"Unpredictable job duration\",\n      \"Cost overruns on clusters\"\n    ],\n    \"solution_heading\": \"HOW DATA ENGINEERS HANDLE THIS\",\n    \"pipeline_heading\": \"REAL PIPELINE WITH SALTING\",\n    \"pipeline_steps\": [\n      {"
+  "raw_llm": "Here's your infographic on building a robust data pipeline using Databricks and Delta Lake for healthcare and biotech industries:\n\nFrom raw data to dashboards | Databricks \u2705|7 quick steps|AWS, Glue, Delta Lake|Automated quality checks\n\n#DataEngineering #HealthTech #DataMesh #GenAI #CloudArchitecture #Databricks #DeltaLake #ApacheSpark\n\n---\n\n{\n  \"post_text\": \"From raw data to dashboards on Healthcare & Biotech data. 7 easy steps for a robust pipeline using Databricks and Delta Lake, including quality checks. \ud83d\udcc8\ud83d\udc40 #DataEngineering #HealthTech #CloudArchitecture\",\n  \"hashtags\": [\"DataEngineering\", \"HealthTech\", \"DataMesh\", \"GenAI\", \"CloudArchitecture\", \"Databricks\", \"DeltaLake\", \"ApacheSpark\"],\n  \"image\": {\n    \"image\": \"data_infrastructure_healthcare.png\",\n    \"dimensions\": [1200, 800],\n    \"background_color\": \"#3b5998\",\n    \"foreground_color\": \"#D7D7D7\",\n    \"poster\": \"#FFF\",\n    \"target\": [340, 420]\n  } \n}"
 }

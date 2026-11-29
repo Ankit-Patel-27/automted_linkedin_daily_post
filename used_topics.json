@@ -1,11 +1,5 @@
 [
   {
-    "type": "tip",
-    "domain": "pyspark",
-    "topic": "PySpark structured streaming for near-real-time pipelines",
-    "date": "2026-08-27"
-  },
-  {
     "type": "project_spotlight",
     "domain": "sql",
     "topic": "SQL anti-patterns that kill pipeline performance",
@@ -238,5 +232,11 @@
     "domain": "pyspark",
     "topic": "Avoiding data skew in PySpark with salting techniques",
     "date": "2026-11-27"
+  },
+  {
+    "type": "industry_take",
+    "domain": "databricks",
+    "topic": "End-to-end Databricks Lakehouse architecture, from raw files to dashboards",
+    "date": "2026-11-29"
   }
 ]

@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-07-01",
-    "post_id": "urn:li:share:7477954339811155969",
-    "format_type": "tip",
-    "domain": "AWS",
-    "had_image": true,
-    "preview": "When querying S3 data, are you choosing the right AWS service? \nAs a seasoned data engineer, I've seen teams struggle wi..."
-  },
-  {
     "date": "2026-07-02",
     "post_id": "urn:li:share:7478310598544408576",
     "format_type": "concept_explainer",
@@ -718,5 +710,13 @@
     "domain": "Databricks",
     "had_image": true,
     "preview": "From raw data to dashboards on Healthcare & Biotech data. 7 easy steps for a robust pipeline using Databricks and Delta ..."
+  },
+  {
+    "date": "2026-12-01",
+    "post_id": "urn:li:share:7533577411255332864",
+    "format_type": "myth_vs_reality",
+    "domain": "SQL / Analytics Engineering",
+    "had_image": true,
+    "preview": "SQL data engineers vs. Analytics Engineers: The mindset shift\n\n#DataEngineering #BestPractices #DataPlatform #TechTips  ..."
   }
 ]

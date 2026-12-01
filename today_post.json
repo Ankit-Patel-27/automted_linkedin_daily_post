@@ -1,18 +1,18 @@
 {
-  "text": "From raw data to dashboards on Healthcare & Biotech data. 7 easy steps for a robust pipeline using Databricks and Delta Lake, including quality checks. \ud83d\udcc8\ud83d\udc40\n\n#DataEngineering #HealthTech #DataMesh #GenAI #CloudArchitecture  #Databricks #DeltaLake #ApacheSpark",
-  "format_type": "industry_take",
-  "domain": "Databricks",
-  "topic": "End-to-end Databricks Lakehouse architecture, from raw files to dashboards",
-  "date": "2026-11-29",
+  "text": "SQL data engineers vs. Analytics Engineers: The mindset shift\n\n#DataEngineering #BestPractices #DataPlatform #TechTips  #SQL #dbt #AnalyticsEngineering",
+  "format_type": "myth_vs_reality",
+  "domain": "SQL / Analytics Engineering",
+  "topic": "SQL query optimisation patterns for large analytical workloads",
+  "date": "2026-12-01",
   "model_used": "allam-2-7b",
-  "hashtags": "#DataEngineering #HealthTech #DataMesh #GenAI #CloudArchitecture  #Databricks #DeltaLake #ApacheSpark",
+  "hashtags": "#DataEngineering #BestPractices #DataPlatform #TechTips  #SQL #dbt #AnalyticsEngineering",
   "infographic": {
-    "title": "END-TO-END DATABRICKS LAKEHOUSE ARCHITECTURE, FROM RAW FILES TO DASHBOARDS",
-    "subtitle": "A practical look for data engineers working with Databricks",
-    "badge": "DBX",
+    "title": "SQL QUERY OPTIMISATION PATTERNS FOR LARGE ANALYTICAL WORKLOADS",
+    "subtitle": "A practical look for data engineers working with SQL / Analytics Engineering",
+    "badge": "SQL",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL DATABRICKS WORKFLOW",
+    "pipeline_heading": "A REAL SQL / ANALYTICS ENGINEERING WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,19 +27,19 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Raw Data",
+        "label": "Source",
         "icon": "database"
       },
       {
-        "label": "Bronze",
+        "label": "Model",
         "icon": "gear"
       },
       {
-        "label": "Silver",
-        "icon": "refresh"
+        "label": "Test",
+        "icon": "check"
       },
       {
-        "label": "Gold",
+        "label": "Serve",
         "icon": "chart"
       }
     ],
@@ -66,9 +66,9 @@
       }
     ],
     "simple_words_chain": [
-      "Databricks",
+      "SQL / Analytics Engineering",
       "Reliable Data"
     ]
   },
-  "raw_llm": "Here's your infographic on building a robust data pipeline using Databricks and Delta Lake for healthcare and biotech industries:\n\nFrom raw data to dashboards | Databricks \u2705|7 quick steps|AWS, Glue, Delta Lake|Automated quality checks\n\n#DataEngineering #HealthTech #DataMesh #GenAI #CloudArchitecture #Databricks #DeltaLake #ApacheSpark\n\n---\n\n{\n  \"post_text\": \"From raw data to dashboards on Healthcare & Biotech data. 7 easy steps for a robust pipeline using Databricks and Delta Lake, including quality checks. \ud83d\udcc8\ud83d\udc40 #DataEngineering #HealthTech #CloudArchitecture\",\n  \"hashtags\": [\"DataEngineering\", \"HealthTech\", \"DataMesh\", \"GenAI\", \"CloudArchitecture\", \"Databricks\", \"DeltaLake\", \"ApacheSpark\"],\n  \"image\": {\n    \"image\": \"data_infrastructure_healthcare.png\",\n    \"dimensions\": [1200, 800],\n    \"background_color\": \"#3b5998\",\n    \"foreground_color\": \"#D7D7D7\",\n    \"poster\": \"#FFF\",\n    \"target\": [340, 420]\n  } \n}"
+  "raw_llm": "```json\n{\n  \"post_text\": \"SQL data engineers vs. Analytics Engineers: The mindset shift\",\n  \"hashtags\": [\"DataEngineering\", \"BestPractices\", \"DataPlatform\", \"TechTips\", \"SQL\", \"dbt\", \"AnalyticsEngineering\"],\n  \"image_alt\": \"Moving from naive SQL approaches to effective Analytics Engineering\",\n  \"image_caption\": \"Strengthening data quality, speed, and impact\",\n  \"image_subtext\": \"Key takeaway: Data Engineers adopt a new mindset for better results in healthcare and biotech.\",\n  \"icon\": \"gear\",\n  \"title\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data\",\n  \"subtitle\": \"Navigating SQL vs Spark SQL queries in real-world projects\",\n  \"tagline\": \"Moving from data quality control to real-time analytics\",\n  \"updated_at\": \"2023-01-01\",\n  \"image\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Infographic\",\n  \"infographic\": true,\n  \"caption_text\": \"SQL for big data: myths vs. reality\",\n  \"caption_subtext\": \"Clearing the fog of SQL and SparkSQL myths in healthcare and biotech\",\n  \"image_subtext\": \"Data Engineering skills for more efficient analytics\",\n  \"image_alt\": \"Breaking down data silos with Analytics Engineering\",\n  \"key_idea\": \"Moving from SQL to Analytics for real-world solutions\",\n  \"image\": \"Data Engineers vs Analytics Engineers SQL vs Analytics for Big Data Infographic\",\n  \"pipeline_steps\": [\n    {\n      \"label\": \"Data Engineers vs. Analytics Engineers: Navigating Data Engineering in Healthcare and Biotech\",\n      \"title\": \"Decoding SQL for Big Data Pitfalls\",\n      \"subtitle\": \"SQL myth vs. reality: Driving data efficiency for analytics\",\n      \"icon\": \"gear\",\n      \"real_problem\": \"Lack of scalability\",\n      \"reality_problem\": \"Beware of SQL /Spark SQL shortcomings\",\n      \"solution\":\"Decoupling SQL from data processing\",\n      \"icon\": \"gear\",\n      \"image\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"updated_at\": \"2023-02-01\",\n      \"icon_alt\": \"gear\",\n      \"tagline\": \"Data Engineering & AI in Healthcare/Biotech\",\n      \"image_alt\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"tagline_alt\": \"Best Practices for SQL, SparkSQL & Analytics\",\n      \"image_subtext\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"image\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"image_desc\": \"Why data quality matters\",\n      \"image_desc\": \"See why Analytics Engineers are better equipped for big data\",\n      \"image_box\": \"Pipeline steps to quality SQL queries\",\n      \"image_grid\": \"SQL myth vs. reality in Healthcare\",\n      \"image_item\": \"Breaking myths about Inference Engineers\",\n      \"image_item\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\"\n      \"image_section\": \"Myth vs. reality in data engineering\",\n      \"image_section_alt\": \"Big Data: SQL query optimisation myths\",\n     \"image_section_2\": \"SQL query tuning does not always solve the problem\",\n      \"image_section_alt_2\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n     \"image_section_3\": \"Myth vs Reality\",\n    \"image_section_alt_3\": \"Data Engineers vs Analytics Engineers\",\n    \"image_section_4\": \"SQL optimization problems with a twist\",\n    \"image_section_alt_4\": \"Myth vs reality\",\n    \"image_section_5\": \"Data Engineers vs. Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n    \"image_section_alt_5\": \"Data Engineers vs Analytics Engineers: SQL vs. Analytics for Big Data Pitfalls Infographic\",\n   \"image_box\": \"Real-world pitfalls\",\n   \"image_box_alt\": \"Data Engineers vs. Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n   \"image_grid\": \"Data Engineers vs Analytics Engineers: SQL vs. Analytics for Big Data Pitfalls Infographic\",\n   \"image_section_5\": \"Data Engineers vs. Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n   \"image_box_alt\": \"Big Data Engineering challenges\",\n   \"image_box_alt\": \"Big Data Pitfalls\",\n  \"image_section_alt\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\n   \"image_grid_alt\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n   \"image_section_4\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n  \"image_box_alt\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n   \"image_section_3\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n  \"image_grid_alt\": \"Data Engineers vs Analytics Engineers: SQL queries"
 }

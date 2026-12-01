@@ -1,33 +1,21 @@
 {
-  "generated_date": "2026-11-30",
+  "generated_date": "2026-12-01",
   "posts_analysed": 16,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
-  "best_format": "industry_take",
+  "best_format": "myth_vs_reality",
   "format_avg_scores": {
-    "industry_take": 0.0,
     "myth_vs_reality": 0.0,
     "concept_explainer": 0.0,
     "open_to_work": 0.0,
     "insight": 0.0,
     "tip": 0.0,
     "project_spotlight": 0.0,
+    "industry_take": 0.0,
     "achievement": 0.0
   },
   "posts": [
-    {
-      "date": "2026-10-31",
-      "post_id": "urn:li:share:7522186835914227712",
-      "format_type": "industry_take",
-      "domain": "SQL / Analytics Engineering",
-      "had_image": true,
-      "preview": "dbt isn't a load tool. It's where your SQL logic lives. In healthcare, separating transformation from ingestion means cl...",
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "impressions": 0
-    },
     {
       "date": "2026-11-01",
       "post_id": "urn:li:share:7522556192150249472",
@@ -203,6 +191,18 @@
       "domain": "Databricks",
       "had_image": true,
       "preview": "From raw data to dashboards on Healthcare & Biotech data. 7 easy steps for a robust pipeline using Databricks and Delta ...",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-01",
+      "post_id": "urn:li:share:7533577411255332864",
+      "format_type": "myth_vs_reality",
+      "domain": "SQL / Analytics Engineering",
+      "had_image": true,
+      "preview": "SQL data engineers vs. Analytics Engineers: The mindset shift\n\n#DataEngineering #BestPractices #DataPlatform #TechTips  ...",
       "likes": 0,
       "comments": 0,
       "shares": 0,

@@ -1,11 +1,5 @@
 [
   {
-    "type": "industry_take",
-    "domain": "databricks",
-    "topic": "Databricks Photon engine \u2014 when it helps and when it doesn't",
-    "date": "2026-08-29"
-  },
-  {
     "type": "open_to_work",
     "domain": "aws",
     "topic": "Kinesis Data Streams vs Kafka \u2014 real-time ingestion trade-offs",
@@ -238,5 +232,11 @@
     "domain": "sql",
     "topic": "SQL query optimisation patterns for large analytical workloads",
     "date": "2026-12-01"
+  },
+  {
+    "type": "open_to_work",
+    "domain": "pyspark",
+    "topic": "Optimising joins for large healthcare fact tables",
+    "date": "2026-12-04"
   }
 ]

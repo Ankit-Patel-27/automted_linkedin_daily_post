@@ -1,74 +1,74 @@
 {
-  "text": "SQL data engineers vs. Analytics Engineers: The mindset shift\n\n#DataEngineering #BestPractices #DataPlatform #TechTips  #SQL #dbt #AnalyticsEngineering",
-  "format_type": "myth_vs_reality",
-  "domain": "SQL / Analytics Engineering",
-  "topic": "SQL query optimisation patterns for large analytical workloads",
-  "date": "2026-12-01",
-  "model_used": "allam-2-7b",
-  "hashtags": "#DataEngineering #BestPractices #DataPlatform #TechTips  #SQL #dbt #AnalyticsEngineering",
+  "text": "Optimised 500M+ record joins for healthcare data. Seeking Senior Data Engineer roles in Biotech. Let's connect.\n\n#OpenToWork #DataEngineering #PySpark #HealthcareIT #Databricks",
+  "format_type": "open_to_work",
+  "domain": "PySpark",
+  "topic": "Optimising joins for large healthcare fact tables",
+  "date": "2026-12-04",
+  "model_used": "qwen/qwen3.8-27b",
+  "hashtags": "#OpenToWork #DataEngineering #PySpark #HealthcareIT #Databricks",
   "infographic": {
-    "title": "SQL QUERY OPTIMISATION PATTERNS FOR LARGE ANALYTICAL WORKLOADS",
-    "subtitle": "A practical look for data engineers working with SQL / Analytics Engineering",
-    "badge": "SQL",
+    "title": "OPTIMISING JOINS FOR HEALTHCARE FACT TABLES",
+    "subtitle": "Avoiding data skew in massive clinical datasets",
+    "badge": "PY",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL SQL / ANALYTICS ENGINEERING WORKFLOW",
+    "pipeline_heading": "REAL PIPELINE WITH QUALITY CHECKS",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
-    "mindset_before": "Anyone can move data around.",
-    "mindset_after": "Great engineers build systems that hold up.",
+    "mindset_before": "Write basic joins and hope",
+    "mindset_after": "Profile data skew first",
     "simple_words_heading": "IN SIMPLE WORDS",
-    "tagline": "Better data. Better insights. Better impact.",
+    "tagline": "Efficient joins. Reliable healthcare data.",
     "problem_points": [
-      "Inconsistent or messy inputs",
-      "Manual, error-prone steps",
-      "Hard to scale reliably",
-      "Costly to fix downstream"
+      "Massive data skew on patient IDs",
+      "OOM errors during large joins",
+      "Slow query execution times",
+      "High compute cost spikes"
     ],
     "pipeline_steps": [
       {
-        "label": "Source",
+        "label": "Salt Keys",
+        "icon": "puzzle"
+      },
+      {
+        "label": "Broadcast Small",
         "icon": "database"
       },
       {
-        "label": "Model",
-        "icon": "gear"
+        "label": "Partition Data",
+        "icon": "scale"
       },
       {
-        "label": "Test",
-        "icon": "check"
-      },
-      {
-        "label": "Serve",
+        "label": "Monitor Metrics",
         "icon": "chart"
       }
     ],
     "why_matters": [
       {
-        "title": "Builds Trust",
-        "desc": "Stakeholders trust the data",
-        "icon": "shield"
+        "title": "Faster Insights",
+        "desc": "Real-time clinical analytics",
+        "icon": "rocket"
       },
       {
-        "title": "Saves Time",
-        "desc": "Less rework, fewer re-runs",
-        "icon": "clock"
-      },
-      {
-        "title": "Cost Efficient",
-        "desc": "Less wasted compute & storage",
+        "title": "Cost Control",
+        "desc": "Reduced Spark cluster spend",
         "icon": "coin"
       },
       {
-        "title": "Scales Well",
-        "desc": "Holds up as data grows",
+        "title": "Reliability",
+        "desc": "Zero-downtime batch processing",
+        "icon": "shield"
+      },
+      {
+        "title": "Scalability",
+        "desc": "Handles 500M+ daily records",
         "icon": "chart"
       }
     ],
     "simple_words_chain": [
-      "SQL / Analytics Engineering",
-      "Reliable Data"
+      "Skew",
+      "Speed"
     ]
   },
-  "raw_llm": "```json\n{\n  \"post_text\": \"SQL data engineers vs. Analytics Engineers: The mindset shift\",\n  \"hashtags\": [\"DataEngineering\", \"BestPractices\", \"DataPlatform\", \"TechTips\", \"SQL\", \"dbt\", \"AnalyticsEngineering\"],\n  \"image_alt\": \"Moving from naive SQL approaches to effective Analytics Engineering\",\n  \"image_caption\": \"Strengthening data quality, speed, and impact\",\n  \"image_subtext\": \"Key takeaway: Data Engineers adopt a new mindset for better results in healthcare and biotech.\",\n  \"icon\": \"gear\",\n  \"title\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data\",\n  \"subtitle\": \"Navigating SQL vs Spark SQL queries in real-world projects\",\n  \"tagline\": \"Moving from data quality control to real-time analytics\",\n  \"updated_at\": \"2023-01-01\",\n  \"image\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Infographic\",\n  \"infographic\": true,\n  \"caption_text\": \"SQL for big data: myths vs. reality\",\n  \"caption_subtext\": \"Clearing the fog of SQL and SparkSQL myths in healthcare and biotech\",\n  \"image_subtext\": \"Data Engineering skills for more efficient analytics\",\n  \"image_alt\": \"Breaking down data silos with Analytics Engineering\",\n  \"key_idea\": \"Moving from SQL to Analytics for real-world solutions\",\n  \"image\": \"Data Engineers vs Analytics Engineers SQL vs Analytics for Big Data Infographic\",\n  \"pipeline_steps\": [\n    {\n      \"label\": \"Data Engineers vs. Analytics Engineers: Navigating Data Engineering in Healthcare and Biotech\",\n      \"title\": \"Decoding SQL for Big Data Pitfalls\",\n      \"subtitle\": \"SQL myth vs. reality: Driving data efficiency for analytics\",\n      \"icon\": \"gear\",\n      \"real_problem\": \"Lack of scalability\",\n      \"reality_problem\": \"Beware of SQL /Spark SQL shortcomings\",\n      \"solution\":\"Decoupling SQL from data processing\",\n      \"icon\": \"gear\",\n      \"image\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"updated_at\": \"2023-02-01\",\n      \"icon_alt\": \"gear\",\n      \"tagline\": \"Data Engineering & AI in Healthcare/Biotech\",\n      \"image_alt\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"tagline_alt\": \"Best Practices for SQL, SparkSQL & Analytics\",\n      \"image_subtext\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"image\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n      \"image_desc\": \"Why data quality matters\",\n      \"image_desc\": \"See why Analytics Engineers are better equipped for big data\",\n      \"image_box\": \"Pipeline steps to quality SQL queries\",\n      \"image_grid\": \"SQL myth vs. reality in Healthcare\",\n      \"image_item\": \"Breaking myths about Inference Engineers\",\n      \"image_item\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\"\n      \"image_section\": \"Myth vs. reality in data engineering\",\n      \"image_section_alt\": \"Big Data: SQL query optimisation myths\",\n     \"image_section_2\": \"SQL query tuning does not always solve the problem\",\n      \"image_section_alt_2\": \"Data Engineers vs Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n     \"image_section_3\": \"Myth vs Reality\",\n    \"image_section_alt_3\": \"Data Engineers vs Analytics Engineers\",\n    \"image_section_4\": \"SQL optimization problems with a twist\",\n    \"image_section_alt_4\": \"Myth vs reality\",\n    \"image_section_5\": \"Data Engineers vs. Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n    \"image_section_alt_5\": \"Data Engineers vs Analytics Engineers: SQL vs. Analytics for Big Data Pitfalls Infographic\",\n   \"image_box\": \"Real-world pitfalls\",\n   \"image_box_alt\": \"Data Engineers vs. Analytics Engineers: SQL vs Analytics for Big Data Pitfalls Infographic\",\n   \"image_grid\": \"Data Engineers vs Analytics Engineers: SQL vs. Analytics for Big Data Pitfalls Infographic\",\n   \"image_section_5\": \"Data Engineers vs. Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n   \"image_box_alt\": \"Big Data Engineering challenges\",\n   \"image_box_alt\": \"Big Data Pitfalls\",\n  \"image_section_alt\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\n   \"image_grid_alt\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n   \"image_section_4\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n  \"image_box_alt\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n   \"image_section_3\": \"Data Engineers vs Analytics Engineers: SQL queries for Big Data Pitfalls Infographic\",\n  \"image_grid_alt\": \"Data Engineers vs Analytics Engineers: SQL queries"
+  "raw_llm": "{\n  \"post_text\": \"Optimised 500M+ record joins for healthcare data. Seeking Senior Data Engineer roles in Biotech. Let's connect.\",\n  \"hashtags\": \"#OpenToWork #DataEngineering #PySpark #HealthcareIT #Databricks\",\n  \"infographic\":\n    {\n      \"title\": \"OPTIMISING JOINS FOR HEALTHCARE FACT TABLES\",\n      \"subtitle\": \"Avoiding data skew in massive clinical datasets\",\n      \"badge\": \"PY\",\n      \"problem_heading\": \"THE REAL PROBLEM\",\n      \"problem_points\": [\n        \"Massive data skew on patient IDs\",\n        \"OOM errors during large joins\",\n        \"Slow query execution times\",\n        \"High compute cost spikes\"\n      ],\n      \"solution_heading\": \"HOW DATA ENGINEERS HANDLE THIS\",\n      \"pipeline_heading\": \"REAL PIPELINE WITH QUALITY CHECKS\",\n      \"pipeline_steps\": [\n        {\"label\": \"Salt Keys\", \"icon\": \"puzzle\"},\n        {\"label\": \"Broadcast Small\", \"icon\": \"database\"},\n        {\"label\": \"Partition Data\", \"icon\": \"scale\"},\n        {\"label\": \"Monitor Metrics\", \"icon\": \"chart\"}\n      ],\n      \"why_heading\": \"WHY THIS MATTERS\",\n      \"why_matters\": [\n        {\"title\": \"Faster Insights\", \"desc\": \"Real-time clinical analytics\", \"icon\": \"rocket\"},\n        {\"title\": \"Cost Control\", \"desc\": \"Reduced Spark cluster spend\", \"icon\": \"coin\"},\n        {\"title\": \"Reliability\", \"desc\": \"Zero-downtime batch processing\", \"icon\": \"shield\"},\n        {\"title\": \"Scalability\", \"desc\": \"Handles 500M+ daily records\", \"icon\": \"chart\"}\n      ],\n      \"mindset_heading\": \"KEY MINDSET OF A DATA ENGINEER\",\n      \"mindset_before\": \"Write basic joins and hope\",\n      \"mindset_after\": \"Profile data skew first\",\n      \"simple_words_heading\": \"IN SIMPLE WORDS\",\n      \"simple_words_chain\": [\n        \"Skew\",\n        \"Speed\"\n      ],\n      \"tagline\": \"Efficient joins. Reliable healthcare data.\"\n    }\n  }"
 }

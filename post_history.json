@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-07-02",
-    "post_id": "urn:li:share:7478310598544408576",
-    "format_type": "concept_explainer",
-    "domain": "SQL / Analytics Engineering",
-    "had_image": true,
-    "preview": "As a data engineer, I've often found myself deciding between CTEs, subqueries, and temp tables when tackling complex SQL..."
-  },
-  {
     "date": "2026-07-03",
     "post_id": "urn:li:share:7478669108667019264",
     "format_type": "myth_vs_reality",
@@ -718,5 +710,13 @@
     "domain": "SQL / Analytics Engineering",
     "had_image": true,
     "preview": "SQL data engineers vs. Analytics Engineers: The mindset shift\n\n#DataEngineering #BestPractices #DataPlatform #TechTips  ..."
+  },
+  {
+    "date": "2026-12-04",
+    "post_id": "urn:li:share:7534433627322085377",
+    "format_type": "open_to_work",
+    "domain": "PySpark",
+    "had_image": true,
+    "preview": "Optimised 500M+ record joins for healthcare data. Seeking Senior Data Engineer roles in Biotech. Let's connect.\n\n#OpenTo..."
   }
 ]

@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-07-03",
-    "post_id": "urn:li:share:7478669108667019264",
-    "format_type": "myth_vs_reality",
-    "domain": "Databricks",
-    "had_image": true,
-    "preview": "Myth vs Reality: Change Data Feed (CDF) in Delta Lake for CDC pipelines\n\nAs a seasoned data engineer, I've seen many tea..."
-  },
-  {
     "date": "2026-07-04",
     "post_id": "urn:li:share:7479029853753815042",
     "format_type": "open_to_work",
@@ -718,5 +710,13 @@
     "domain": "PySpark",
     "had_image": true,
     "preview": "Optimised 500M+ record joins for healthcare data. Seeking Senior Data Engineer roles in Biotech. Let's connect.\n\n#OpenTo..."
+  },
+  {
+    "date": "2026-12-05",
+    "post_id": "urn:li:share:7534902344606453760",
+    "format_type": "concept_explainer",
+    "domain": "AWS",
+    "had_image": true,
+    "preview": "..."
   }
 ]

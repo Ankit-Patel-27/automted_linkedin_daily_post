@@ -1,74 +1,78 @@
 {
-  "text": "Optimised 500M+ record joins for healthcare data. Seeking Senior Data Engineer roles in Biotech. Let's connect.\n\n#OpenToWork #DataEngineering #PySpark #HealthcareIT #Databricks",
-  "format_type": "open_to_work",
-  "domain": "PySpark",
-  "topic": "Optimising joins for large healthcare fact tables",
-  "date": "2026-12-04",
-  "model_used": "qwen/qwen3.8-27b",
-  "hashtags": "#OpenToWork #DataEngineering #PySpark #HealthcareIT #Databricks",
+  "text": "",
+  "format_type": "concept_explainer",
+  "domain": "AWS",
+  "topic": "AWS Glue Catalog as a central metadata store",
+  "date": "2026-12-05",
+  "model_used": "openai/gpt-oss-120b",
+  "hashtags": "#DataEngineering #LearnInPublic #TechEducation #DataPlatform  #AWS #CloudEngineering #AWSCloud",
   "infographic": {
-    "title": "OPTIMISING JOINS FOR HEALTHCARE FACT TABLES",
-    "subtitle": "Avoiding data skew in massive clinical datasets",
-    "badge": "PY",
+    "title": "AWS GLUE CATALOG AS A CENTRAL METADATA STORE",
+    "subtitle": "A practical look for data engineers working with AWS",
+    "badge": "AWS",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "REAL PIPELINE WITH QUALITY CHECKS",
+    "pipeline_heading": "A REAL AWS WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
-    "mindset_before": "Write basic joins and hope",
-    "mindset_after": "Profile data skew first",
+    "mindset_before": "Anyone can move data around.",
+    "mindset_after": "Great engineers build systems that hold up.",
     "simple_words_heading": "IN SIMPLE WORDS",
-    "tagline": "Efficient joins. Reliable healthcare data.",
+    "tagline": "Better data. Better insights. Better impact.",
     "problem_points": [
-      "Massive data skew on patient IDs",
-      "OOM errors during large joins",
-      "Slow query execution times",
-      "High compute cost spikes"
+      "Inconsistent or messy inputs",
+      "Manual, error-prone steps",
+      "Hard to scale reliably",
+      "Costly to fix downstream"
     ],
     "pipeline_steps": [
       {
-        "label": "Salt Keys",
-        "icon": "puzzle"
-      },
-      {
-        "label": "Broadcast Small",
+        "label": "Amazon S3",
         "icon": "database"
       },
       {
-        "label": "Partition Data",
-        "icon": "scale"
+        "label": "Lambda",
+        "icon": "gear"
       },
       {
-        "label": "Monitor Metrics",
+        "label": "Glue",
+        "icon": "refresh"
+      },
+      {
+        "label": "Redshift",
+        "icon": "database"
+      },
+      {
+        "label": "Analytics",
         "icon": "chart"
       }
     ],
     "why_matters": [
       {
-        "title": "Faster Insights",
-        "desc": "Real-time clinical analytics",
-        "icon": "rocket"
-      },
-      {
-        "title": "Cost Control",
-        "desc": "Reduced Spark cluster spend",
-        "icon": "coin"
-      },
-      {
-        "title": "Reliability",
-        "desc": "Zero-downtime batch processing",
+        "title": "Builds Trust",
+        "desc": "Stakeholders trust the data",
         "icon": "shield"
       },
       {
-        "title": "Scalability",
-        "desc": "Handles 500M+ daily records",
+        "title": "Saves Time",
+        "desc": "Less rework, fewer re-runs",
+        "icon": "clock"
+      },
+      {
+        "title": "Cost Efficient",
+        "desc": "Less wasted compute & storage",
+        "icon": "coin"
+      },
+      {
+        "title": "Scales Well",
+        "desc": "Holds up as data grows",
         "icon": "chart"
       }
     ],
     "simple_words_chain": [
-      "Skew",
-      "Speed"
+      "AWS",
+      "Reliable Data"
     ]
   },
-  "raw_llm": "{\n  \"post_text\": \"Optimised 500M+ record joins for healthcare data. Seeking Senior Data Engineer roles in Biotech. Let's connect.\",\n  \"hashtags\": \"#OpenToWork #DataEngineering #PySpark #HealthcareIT #Databricks\",\n  \"infographic\":\n    {\n      \"title\": \"OPTIMISING JOINS FOR HEALTHCARE FACT TABLES\",\n      \"subtitle\": \"Avoiding data skew in massive clinical datasets\",\n      \"badge\": \"PY\",\n      \"problem_heading\": \"THE REAL PROBLEM\",\n      \"problem_points\": [\n        \"Massive data skew on patient IDs\",\n        \"OOM errors during large joins\",\n        \"Slow query execution times\",\n        \"High compute cost spikes\"\n      ],\n      \"solution_heading\": \"HOW DATA ENGINEERS HANDLE THIS\",\n      \"pipeline_heading\": \"REAL PIPELINE WITH QUALITY CHECKS\",\n      \"pipeline_steps\": [\n        {\"label\": \"Salt Keys\", \"icon\": \"puzzle\"},\n        {\"label\": \"Broadcast Small\", \"icon\": \"database\"},\n        {\"label\": \"Partition Data\", \"icon\": \"scale\"},\n        {\"label\": \"Monitor Metrics\", \"icon\": \"chart\"}\n      ],\n      \"why_heading\": \"WHY THIS MATTERS\",\n      \"why_matters\": [\n        {\"title\": \"Faster Insights\", \"desc\": \"Real-time clinical analytics\", \"icon\": \"rocket\"},\n        {\"title\": \"Cost Control\", \"desc\": \"Reduced Spark cluster spend\", \"icon\": \"coin\"},\n        {\"title\": \"Reliability\", \"desc\": \"Zero-downtime batch processing\", \"icon\": \"shield\"},\n        {\"title\": \"Scalability\", \"desc\": \"Handles 500M+ daily records\", \"icon\": \"chart\"}\n      ],\n      \"mindset_heading\": \"KEY MINDSET OF A DATA ENGINEER\",\n      \"mindset_before\": \"Write basic joins and hope\",\n      \"mindset_after\": \"Profile data skew first\",\n      \"simple_words_heading\": \"IN SIMPLE WORDS\",\n      \"simple_words_chain\": [\n        \"Skew\",\n        \"Speed\"\n      ],\n      \"tagline\": \"Efficient joins. Reliable healthcare data.\"\n    }\n  }"
+  "raw_llm": ""
 }

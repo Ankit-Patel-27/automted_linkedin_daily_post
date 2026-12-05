@@ -1,6 +1,6 @@
 {
-  "generated_date": "2026-12-04",
-  "posts_analysed": 15,
+  "generated_date": "2026-12-05",
+  "posts_analysed": 16,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
@@ -191,6 +191,18 @@
       "domain": "PySpark",
       "had_image": true,
       "preview": "Optimised 500M+ record joins for healthcare data. Seeking Senior Data Engineer roles in Biotech. Let's connect.\n\n#OpenTo...",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-05",
+      "post_id": "urn:li:share:7534902344606453760",
+      "format_type": "concept_explainer",
+      "domain": "AWS",
+      "had_image": true,
+      "preview": "...",
       "likes": 0,
       "comments": 0,
       "shares": 0,

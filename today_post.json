@@ -1,18 +1,18 @@
 {
   "text": "",
-  "format_type": "concept_explainer",
-  "domain": "AWS",
-  "topic": "AWS Glue Catalog as a central metadata store",
-  "date": "2026-12-05",
-  "model_used": "openai/gpt-oss-120b",
-  "hashtags": "#DataEngineering #LearnInPublic #TechEducation #DataPlatform  #AWS #CloudEngineering #AWSCloud",
+  "format_type": "insight",
+  "domain": "SQL / Analytics Engineering",
+  "topic": "Using dbt macros to build reusable SQL components",
+  "date": "2026-12-07",
+  "model_used": "openai/gpt-oss-20b",
+  "hashtags": "#DataEngineering #DataPlatform #HealthcareData #TechLeadership  #SQL #dbt #AnalyticsEngineering",
   "infographic": {
-    "title": "AWS GLUE CATALOG AS A CENTRAL METADATA STORE",
-    "subtitle": "A practical look for data engineers working with AWS",
-    "badge": "AWS",
+    "title": "USING DBT MACROS TO BUILD REUSABLE SQL COMPONENTS",
+    "subtitle": "A practical look for data engineers working with SQL / Analytics Engineering",
+    "badge": "SQL",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL AWS WORKFLOW",
+    "pipeline_heading": "A REAL SQL / ANALYTICS ENGINEERING WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,23 +27,19 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Amazon S3",
+        "label": "Source",
         "icon": "database"
       },
       {
-        "label": "Lambda",
+        "label": "Model",
         "icon": "gear"
       },
       {
-        "label": "Glue",
-        "icon": "refresh"
+        "label": "Test",
+        "icon": "check"
       },
       {
-        "label": "Redshift",
-        "icon": "database"
-      },
-      {
-        "label": "Analytics",
+        "label": "Serve",
         "icon": "chart"
       }
     ],
@@ -70,7 +66,7 @@
       }
     ],
     "simple_words_chain": [
-      "AWS",
+      "SQL / Analytics Engineering",
       "Reliable Data"
     ]
   },

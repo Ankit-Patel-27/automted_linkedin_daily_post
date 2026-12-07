@@ -1,33 +1,21 @@
 {
-  "generated_date": "2026-12-05",
+  "generated_date": "2026-12-07",
   "posts_analysed": 16,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
-  "best_format": "open_to_work",
+  "best_format": "insight",
   "format_avg_scores": {
-    "open_to_work": 0.0,
     "insight": 0.0,
     "tip": 0.0,
     "project_spotlight": 0.0,
     "industry_take": 0.0,
     "myth_vs_reality": 0.0,
     "achievement": 0.0,
+    "open_to_work": 0.0,
     "concept_explainer": 0.0
   },
   "posts": [
-    {
-      "date": "2026-11-05",
-      "post_id": "urn:li:share:7524014181256450049",
-      "format_type": "open_to_work",
-      "domain": "SQL / Analytics Engineering",
-      "had_image": true,
-      "preview": "Mastering Data Engineering - Pick the right SQL hack for complex healthcare analytics!\n\n#OpenToWork #DataEngineering #AW...",
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "impressions": 0
-    },
     {
       "date": "2026-11-07",
       "post_id": "urn:li:share:7524725632166178816",
@@ -201,6 +189,18 @@
       "post_id": "urn:li:share:7534902344606453760",
       "format_type": "concept_explainer",
       "domain": "AWS",
+      "had_image": true,
+      "preview": "...",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-07",
+      "post_id": "urn:li:share:7535637580910895104",
+      "format_type": "insight",
+      "domain": "SQL / Analytics Engineering",
       "had_image": true,
       "preview": "...",
       "likes": 0,

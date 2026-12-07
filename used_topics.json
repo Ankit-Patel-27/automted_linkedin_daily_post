@@ -1,11 +1,5 @@
 [
   {
-    "type": "achievement",
-    "domain": "pyspark",
-    "topic": "Spark execution plan \u2014 how to read and optimise it",
-    "date": "2026-09-01"
-  },
-  {
     "type": "myth_vs_reality",
     "domain": "databricks",
     "topic": "Databricks Unity Catalog for data governance in regulated industries",
@@ -238,5 +232,11 @@
     "domain": "aws",
     "topic": "AWS Glue Catalog as a central metadata store",
     "date": "2026-12-05"
+  },
+  {
+    "type": "insight",
+    "domain": "sql",
+    "topic": "Using dbt macros to build reusable SQL components",
+    "date": "2026-12-07"
   }
 ]

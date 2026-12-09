@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-07-05",
-    "post_id": "urn:li:share:7479397466337976320",
-    "format_type": "insight",
-    "domain": "SQL / Analytics Engineering",
-    "had_image": true,
-    "preview": "**Optimising SQL queries is a make-or-break moment for large analytical workloads - I've seen it firsthand!**\n\nWhen work..."
-  },
-  {
     "date": "2026-07-06",
     "post_id": "urn:li:share:7479763454359425024",
     "format_type": "project_spotlight",
@@ -718,5 +710,13 @@
     "domain": "SQL / Analytics Engineering",
     "had_image": true,
     "preview": "..."
+  },
+  {
+    "date": "2026-12-09",
+    "post_id": "urn:li:share:7536405780497850368",
+    "format_type": "tip",
+    "domain": "Databricks",
+    "had_image": true,
+    "preview": "Data engineers using Auto Loader & COPY INTO improve pipeline reliability & speed.\n\n#DataEngineering #TechTips #LearnInP..."
   }
 ]

@@ -1,33 +1,21 @@
 {
-  "generated_date": "2026-12-07",
+  "generated_date": "2026-12-09",
   "posts_analysed": 16,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
-  "best_format": "insight",
+  "best_format": "tip",
   "format_avg_scores": {
-    "insight": 0.0,
     "tip": 0.0,
     "project_spotlight": 0.0,
     "industry_take": 0.0,
     "myth_vs_reality": 0.0,
     "achievement": 0.0,
     "open_to_work": 0.0,
-    "concept_explainer": 0.0
+    "concept_explainer": 0.0,
+    "insight": 0.0
   },
   "posts": [
-    {
-      "date": "2026-11-07",
-      "post_id": "urn:li:share:7524725632166178816",
-      "format_type": "insight",
-      "domain": "AWS",
-      "had_image": true,
-      "preview": "CloudFormation vs Terraform: The battle of reproducibility. I learned that Terraform\u2019s state file gives us better drift ...",
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "impressions": 0
-    },
     {
       "date": "2026-11-09",
       "post_id": "urn:li:share:7525463066436657152",
@@ -203,6 +191,18 @@
       "domain": "SQL / Analytics Engineering",
       "had_image": true,
       "preview": "...",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-09",
+      "post_id": "urn:li:share:7536405780497850368",
+      "format_type": "tip",
+      "domain": "Databricks",
+      "had_image": true,
+      "preview": "Data engineers using Auto Loader & COPY INTO improve pipeline reliability & speed.\n\n#DataEngineering #TechTips #LearnInP...",
       "likes": 0,
       "comments": 0,
       "shares": 0,

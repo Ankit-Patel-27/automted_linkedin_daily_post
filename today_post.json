@@ -1,18 +1,18 @@
 {
-  "text": "",
-  "format_type": "insight",
-  "domain": "SQL / Analytics Engineering",
-  "topic": "Using dbt macros to build reusable SQL components",
-  "date": "2026-12-07",
-  "model_used": "openai/gpt-oss-20b",
-  "hashtags": "#DataEngineering #DataPlatform #HealthcareData #TechLeadership  #SQL #dbt #AnalyticsEngineering",
+  "text": "Data engineers using Auto Loader & COPY INTO improve pipeline reliability & speed.\n\n#DataEngineering #TechTips #LearnInPublic #DataPlatform  #Databricks #DeltaLake #ApacheSpark",
+  "format_type": "tip",
+  "domain": "Databricks",
+  "topic": "Auto Loader vs COPY INTO for incremental ingestion",
+  "date": "2026-12-09",
+  "model_used": "allam-2-7b",
+  "hashtags": "#DataEngineering #TechTips #LearnInPublic #DataPlatform  #Databricks #DeltaLake #ApacheSpark",
   "infographic": {
-    "title": "USING DBT MACROS TO BUILD REUSABLE SQL COMPONENTS",
-    "subtitle": "A practical look for data engineers working with SQL / Analytics Engineering",
-    "badge": "SQL",
+    "title": "AUTO LOADER VS COPY INTO FOR INCREMENTAL INGESTION",
+    "subtitle": "A practical look for data engineers working with Databricks",
+    "badge": "DBX",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL SQL / ANALYTICS ENGINEERING WORKFLOW",
+    "pipeline_heading": "A REAL DATABRICKS WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,19 +27,19 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Source",
+        "label": "Raw Data",
         "icon": "database"
       },
       {
-        "label": "Model",
+        "label": "Bronze",
         "icon": "gear"
       },
       {
-        "label": "Test",
-        "icon": "check"
+        "label": "Silver",
+        "icon": "refresh"
       },
       {
-        "label": "Serve",
+        "label": "Gold",
         "icon": "chart"
       }
     ],
@@ -66,9 +66,9 @@
       }
     ],
     "simple_words_chain": [
-      "SQL / Analytics Engineering",
+      "Databricks",
       "Reliable Data"
     ]
   },
-  "raw_llm": ""
+  "raw_llm": "Title: Boosting Data Engineering Efficiency with Auto Loader and COPY INTO: Tackling Data Quality Challenges\n\n```json\n{\n  \"post_text\": \"Data engineers using Auto Loader & COPY INTO improve pipeline reliability & speed. #DataEngineering #TechTips\",\n  \"hashtags\": [\"DataEngineering\", \"TechTips\"],\n\n  \"image_link\": \"Auto Loader\\nCOPY INTO: A Data Engineer's Data Quality Tools\",\n\n  \"title\": \"Boosting Data Engineering Efficiency\",\n  \"subtitle\": \"Auto Loader, COPY INTO and data quality for reliable and speedy pipelines\",\n  \"icon_text\": \"Data quality engineers use Auto Loader and COPY INTO to improve pipeline efficiency. Ensure smooth data integration.\",\n  \"tagline\": \"DataEngineering#TechTips\"\n}\n```\n\n---\n\n{\n  \"infographic\": {\n    \"auto_loader\": \"Better data quality with Auto Loader & COPY INTO\",\n    \"quality_issues\": \"Data ingestion challenges in Data Engineering\",\n    \"steps\": [\n      {\n        \"step_label\": \"Prepare Data\",\n        \"step_icon\": \"Architecture\",\n        \"step_desc\": \"Define data sources and formats in preprocessing\"\n      },\n      {\n        \"step_label\": \"Split for QC\",\n        \"step_icon\": \"Quality Assurance\",\n        \"step_desc\": \"Segment data to perform quality checks before ML\"\n      },\n      {\n        \"step_label\": \"Integrate clean data\",\n        \"step_icon\": \"Integration\",\n        \"step_desc\": \"Use COPY INTO for seamless data integration\"\n      },\n      {\n        \"step_label\": \"Validate & Load\",\n        \"step_icon\": \"Load\",\n        \"step_desc\": \"Verify & load data for ML models\"\n     },\n     {\n        \"step_label\": \"Increase Performance\",\n        \"step_icon\": \"Performance\",\n        \"step_desc\": \"Speed up data pipelines with Auto Loader\"\n     }\n  ]\n  \"why_this_matters\": \"Data pipelines can't slow down your data engineering workflow. Improve efficiency for data scientists.\",\n  \"pipeline_flow\": \"Data is the lifeblood of data science.\",\n  \"key_mindset\": \"Using Auto Loader & COPY INTO\",\n  \"icon\": \"Data Integration\",\n  \"before_data_is_bad\": \"Data pipelines slow down scientists, save time with Auto Loader.\",\n  \"why_data_quality_matter\": \"Quality data enables better insights, fast pipelines\",\n  \"after_data_quality\": \"Data quality is crucial (use Auto Loader & COPY INTO)\",\n  \"tools_used\": [\"Auto Loader\", \"COPY INTO\"],\n  \"bullet_heading\": [\"Increase Data Quality\", \"Streamline Data Integration\", \"Automate Data Loading\", \"Faster AI Workflows\"],\n  \"icon_text\": [\"Quality\", \"Integration\", \"Loading\", \"AI Workflows\"]\",\n  \"problem_description\": \"Data quality has downstream impact on AI performance.\",\n  \"target_title\": \"Achieving better insights\",\n  \"target_title_before\": \"Lagging AI in data workflow\",\n  \"target_title_after\": \"Speeding up AI with Quality Data\",\n  \"key_takeaway\": \"Use Auto Loader & COPY INTO\",\n  \"before_image\": \"Lagging data, costly errors\",\n  \"after_image\": \"Better data, reduced costs\",\n  \"image\": \"Data Integration Tools\",\n  \"steps\": [\n      \"step1\": \"Preparation: Define data sources\",\n    \"step2\": \"Validation: Validate formats\",\n       \"step3\": \"Automation: Utilize Auto Loader\",\n     \"step4\": \"Data Integration: COPY INTO\",\n       \"step5\": \"Quality: Ensure Data Quality and 2 more tips\",\n         \"step6\": \"Reduced cost: Use Auto Loader & COPY INTO\",\n        \"step7\": \"Intuitive workflow: Simplify 5 steps\",\n      \"step8\": \"Avoid errors: Reduce data errors with Auto Loader & COPY INTO\",\n      \"step9\": \"Financial benefit: Cost-saving\",\n      \"step10\": \"Broader outcomes: Enhanced insights with Data Integration\",\n     \"step11\": \"Solution: AWS PySpark & Databricks\",\n     \"step2\": \"Step-by-step process\",\n   \"step3\": \"Data Integration: AWS Glue and Spark 10\": \"Cloud-native data quality: Save time and cost\",\n    \"step4\": \"Cloud-native integration: Data Quality with AWS Glue and Databricks\",\n    \"step5\": \"No more manual processing: Streamlined process\",\n   \"step6\": \"Cloud-based integration: Simplify the Data Engineering workflow\",\n   \"step7\": \"Data quality assurance: Sure Data Pipelines\",\n   \"step8\": \"Data cost optimization: Savings with Auto Loader & COPY INTO\",\n   \"step9\": \"Cloud-friendly workflow: Reduced errors & time spent\",\n   \"step10\": \"Streamlined journey: Enhanced insights & cost reduction\",\n   \"step11\": \"Data quality tools: Cloud-native pipeline architecture\",\n   \"step2\": \"Cloud-based integration: Toolchain"
 }

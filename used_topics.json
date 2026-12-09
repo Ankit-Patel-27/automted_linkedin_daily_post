@@ -1,11 +1,5 @@
 [
   {
-    "type": "myth_vs_reality",
-    "domain": "databricks",
-    "topic": "Databricks Unity Catalog for data governance in regulated industries",
-    "date": "2026-09-03"
-  },
-  {
     "type": "concept_explainer",
     "domain": "aws",
     "topic": "AWS Glue vs EMR vs Lambda - choosing the right compute for ETL",
@@ -238,5 +232,11 @@
     "domain": "sql",
     "topic": "Using dbt macros to build reusable SQL components",
     "date": "2026-12-07"
+  },
+  {
+    "type": "tip",
+    "domain": "databricks",
+    "topic": "Auto Loader vs COPY INTO for incremental ingestion",
+    "date": "2026-12-09"
   }
 ]

@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-07-06",
-    "post_id": "urn:li:share:7479763454359425024",
-    "format_type": "project_spotlight",
-    "domain": "PySpark",
-    "had_image": true,
-    "preview": "## Project Spotlight: Taming Data Skew in PySpark with Salting\n\nAs a Lead Data Engineer at Tata Consultancy Services, I ..."
-  },
-  {
     "date": "2026-07-07",
     "post_id": "urn:li:share:7480121271465275392",
     "format_type": "industry_take",
@@ -718,5 +710,13 @@
     "domain": "Databricks",
     "had_image": true,
     "preview": "Data engineers using Auto Loader & COPY INTO improve pipeline reliability & speed.\n\n#DataEngineering #TechTips #LearnInP..."
+  },
+  {
+    "date": "2026-12-11",
+    "post_id": "urn:li:share:7537186776860270592",
+    "format_type": "achievement",
+    "domain": "AWS",
+    "had_image": true,
+    "preview": "..."
   }
 ]

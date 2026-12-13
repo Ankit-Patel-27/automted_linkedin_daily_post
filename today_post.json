@@ -1,78 +1,78 @@
 {
-  "text": "",
-  "format_type": "achievement",
-  "domain": "AWS",
-  "topic": "Redshift Spectrum vs Athena - when to query S3 directly",
-  "date": "2026-12-11",
-  "model_used": "openai/gpt-oss-120b",
-  "hashtags": "#DataEngineering #CloudMigration #AWS #CareerGrowth #TechLeadership  #AWS #CloudEngineering #AWSCloud",
+  "text": "In healthcare, PySpark turns raw genomic data into actionable insights faster than legacy ETL. The trade\u2011off? More complexity, but distributed speed wins.\n\n#PySpark #HealthTech #DataEngineering #CloudArchitecture",
+  "format_type": "industry_take",
+  "domain": "PySpark",
+  "topic": "PySpark explained simply - how distributed processing actually works",
+  "date": "2026-12-13",
+  "model_used": "openai/gpt-oss-20b",
+  "hashtags": "#PySpark #HealthTech #DataEngineering #CloudArchitecture",
   "infographic": {
-    "title": "REDSHIFT SPECTRUM VS ATHENA",
-    "subtitle": "A practical look for data engineers working with AWS",
-    "badge": "AWS",
+    "title": "DISPATCHING DATA AT SCALE",
+    "subtitle": "How PySpark distributes work",
+    "badge": "PY",
     "problem_heading": "THE REAL PROBLEM",
-    "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL AWS WORKFLOW",
+    "solution_heading": "HOW PYSPARK SOLVES IT",
+    "pipeline_heading": "REAL PIPELINE WITH DISTRIBUTED STEPS",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
-    "mindset_before": "Anyone can move data around.",
-    "mindset_after": "Great engineers build systems that hold up.",
+    "mindset_before": "Treat data as a single batch",
+    "mindset_after": "Think in parallel partitions",
     "simple_words_heading": "IN SIMPLE WORDS",
-    "tagline": "Better data. Better insights. Better impact.",
+    "tagline": "Speed, Scale, Insight",
     "problem_points": [
-      "Inconsistent or messy inputs",
-      "Manual, error-prone steps",
-      "Hard to scale reliably",
-      "Costly to fix downstream"
+      "Single\u2011threaded slow queries",
+      "Memory spikes on large files",
+      "Hard to parallelize logic",
+      "Debugging distributed failures"
     ],
     "pipeline_steps": [
       {
-        "label": "Amazon S3",
-        "icon": "database"
+        "label": "Ingest",
+        "icon": "cloud"
       },
       {
-        "label": "Lambda",
+        "label": "Partition",
+        "icon": "puzzle"
+      },
+      {
+        "label": "Shuffle",
+        "icon": "arrow_up"
+      },
+      {
+        "label": "Compute",
         "icon": "gear"
       },
       {
-        "label": "Glue",
-        "icon": "refresh"
-      },
-      {
-        "label": "Redshift",
+        "label": "Store",
         "icon": "database"
-      },
-      {
-        "label": "Analytics",
-        "icon": "chart"
       }
     ],
     "why_matters": [
       {
-        "title": "Builds Trust",
-        "desc": "Stakeholders trust the data",
+        "title": "Speed",
+        "desc": "Quicker clinical decision support",
+        "icon": "rocket"
+      },
+      {
+        "title": "Scalability",
+        "desc": "Handle millions of records",
+        "icon": "scale"
+      },
+      {
+        "title": "Reliability",
+        "desc": "Consistent results across nodes",
         "icon": "shield"
       },
       {
-        "title": "Saves Time",
-        "desc": "Less rework, fewer re-runs",
-        "icon": "clock"
-      },
-      {
-        "title": "Cost Efficient",
-        "desc": "Less wasted compute & storage",
+        "title": "Cost",
+        "desc": "Reduce compute time, lower spend",
         "icon": "coin"
-      },
-      {
-        "title": "Scales Well",
-        "desc": "Holds up as data grows",
-        "icon": "chart"
       }
     ],
     "simple_words_chain": [
-      "AWS",
-      "Reliable Data"
+      "Divide",
+      "Compute"
     ]
   },
-  "raw_llm": ""
+  "raw_llm": "{\"post_text\":\"In healthcare, PySpark turns raw genomic data into actionable insights faster than legacy ETL. The trade\u2011off? More complexity, but distributed speed wins.\",\"hashtags\":\"#PySpark #HealthTech #DataEngineering #CloudArchitecture\",\"infographic\":{\"title\":\"DISPATCHING DATA AT SCALE\",\"subtitle\":\"How PySpark distributes work\",\"badge\":\"PY\",\"problem_heading\":\"THE REAL PROBLEM\",\"problem_points\":[\"Single\u2011threaded slow queries\",\"Memory spikes on large files\",\"Hard to parallelize logic\",\"Debugging distributed failures\"],\"solution_heading\":\"HOW PYSPARK SOLVES IT\",\"pipeline_heading\":\"REAL PIPELINE WITH DISTRIBUTED STEPS\",\"pipeline_steps\":[{\"label\":\"Ingest\",\"icon\":\"cloud\"},{\"label\":\"Partition\",\"icon\":\"puzzle\"},{\"label\":\"Shuffle\",\"icon\":\"arrow_up\"},{\"label\":\"Compute\",\"icon\":\"gear\"},{\"label\":\"Store\",\"icon\":\"database\"}],\"why_heading\":\"WHY THIS MATTERS\",\"why_matters\":[{\"title\":\"Speed\",\"desc\":\"Quicker clinical decision support\",\"icon\":\"rocket\"},{\"title\":\"Scalability\",\"desc\":\"Handle millions of records\",\"icon\":\"scale\"},{\"title\":\"Reliability\",\"desc\":\"Consistent results across nodes\",\"icon\":\"shield\"},{\"title\":\"Cost\",\"desc\":\"Reduce compute time, lower spend\",\"icon\":\"coin\"}],\"mindset_heading\":\"KEY MINDSET OF A DATA ENGINEER\",\"mindset_before\":\"Treat data as a single batch\",\"mindset_after\":\"Think in parallel partitions\",\"simple_words_heading\":\"IN SIMPLE WORDS\",\"simple_words_chain\":[\"Divide\",\"Compute\"],\"tagline\":\"Speed, Scale, Insight\"}}"
 }

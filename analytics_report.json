@@ -1,6 +1,6 @@
 {
-  "generated_date": "2026-12-14",
-  "posts_analysed": 15,
+  "generated_date": "2026-12-15",
+  "posts_analysed": 16,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
@@ -191,6 +191,18 @@
       "domain": "PySpark",
       "had_image": true,
       "preview": "In healthcare, PySpark turns raw genomic data into actionable insights faster than legacy ETL. The trade\u2011off? More compl...",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-15",
+      "post_id": "urn:li:share:7538695541862440960",
+      "format_type": "myth_vs_reality",
+      "domain": "SQL / Analytics Engineering",
+      "had_image": true,
+      "preview": "Myth: One giant fact table solves all queries. Reality: Granular, conformed dimensions drive performance and compliance....",
       "likes": 0,
       "comments": 0,
       "shares": 0,

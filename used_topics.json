@@ -1,11 +1,5 @@
 [
   {
-    "type": "insight",
-    "domain": "databricks",
-    "topic": "Databricks Photon engine - when it helps and when it doesn't",
-    "date": "2026-09-06"
-  },
-  {
     "type": "industry_take",
     "domain": "pyspark",
     "topic": "Caching and persistence in Spark - .cache() vs .persist()",
@@ -238,5 +232,11 @@
     "domain": "pyspark",
     "topic": "PySpark explained simply - how distributed processing actually works",
     "date": "2026-12-13"
+  },
+  {
+    "type": "myth_vs_reality",
+    "domain": "sql",
+    "topic": "Designing star schemas for healthcare analytics warehouses",
+    "date": "2026-12-15"
   }
 ]

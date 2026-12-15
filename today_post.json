@@ -1,78 +1,74 @@
 {
-  "text": "In healthcare, PySpark turns raw genomic data into actionable insights faster than legacy ETL. The trade\u2011off? More complexity, but distributed speed wins.\n\n#PySpark #HealthTech #DataEngineering #CloudArchitecture",
-  "format_type": "industry_take",
-  "domain": "PySpark",
-  "topic": "PySpark explained simply - how distributed processing actually works",
-  "date": "2026-12-13",
-  "model_used": "openai/gpt-oss-20b",
-  "hashtags": "#PySpark #HealthTech #DataEngineering #CloudArchitecture",
+  "text": "Myth: One giant fact table solves all queries. Reality: Granular, conformed dimensions drive performance and compliance. Design star schemas with patient\u2011centric facts and reusable dimensions.\n\n#DataEngineering #BestPractices #SQL #AnalyticsEngineering",
+  "format_type": "myth_vs_reality",
+  "domain": "SQL / Analytics Engineering",
+  "topic": "Designing star schemas for healthcare analytics warehouses",
+  "date": "2026-12-15",
+  "model_used": "openai/gpt-oss-120b",
+  "hashtags": "#DataEngineering #BestPractices #SQL #AnalyticsEngineering",
   "infographic": {
-    "title": "DISPATCHING DATA AT SCALE",
-    "subtitle": "How PySpark distributes work",
-    "badge": "PY",
+    "title": "DESIGNING STAR SCHEMAS FOR HEALTHCARE ANALYTICS WAREHOUSES",
+    "subtitle": "A practical look for data engineers working with SQL / Analytics Engineering",
+    "badge": "SQL",
     "problem_heading": "THE REAL PROBLEM",
-    "solution_heading": "HOW PYSPARK SOLVES IT",
-    "pipeline_heading": "REAL PIPELINE WITH DISTRIBUTED STEPS",
+    "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
+    "pipeline_heading": "A REAL SQL / ANALYTICS ENGINEERING WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
-    "mindset_before": "Treat data as a single batch",
-    "mindset_after": "Think in parallel partitions",
+    "mindset_before": "Anyone can move data around.",
+    "mindset_after": "Great engineers build systems that hold up.",
     "simple_words_heading": "IN SIMPLE WORDS",
-    "tagline": "Speed, Scale, Insight",
+    "tagline": "Better data. Better insights. Better impact.",
     "problem_points": [
-      "Single\u2011threaded slow queries",
-      "Memory spikes on large files",
-      "Hard to parallelize logic",
-      "Debugging distributed failures"
+      "Inconsistent or messy inputs",
+      "Manual, error-prone steps",
+      "Hard to scale reliably",
+      "Costly to fix downstream"
     ],
     "pipeline_steps": [
       {
-        "label": "Ingest",
-        "icon": "cloud"
+        "label": "Source",
+        "icon": "database"
       },
       {
-        "label": "Partition",
-        "icon": "puzzle"
-      },
-      {
-        "label": "Shuffle",
-        "icon": "arrow_up"
-      },
-      {
-        "label": "Compute",
+        "label": "Model",
         "icon": "gear"
       },
       {
-        "label": "Store",
-        "icon": "database"
+        "label": "Test",
+        "icon": "check"
+      },
+      {
+        "label": "Serve",
+        "icon": "chart"
       }
     ],
     "why_matters": [
       {
-        "title": "Speed",
-        "desc": "Quicker clinical decision support",
-        "icon": "rocket"
-      },
-      {
-        "title": "Scalability",
-        "desc": "Handle millions of records",
-        "icon": "scale"
-      },
-      {
-        "title": "Reliability",
-        "desc": "Consistent results across nodes",
+        "title": "Builds Trust",
+        "desc": "Stakeholders trust the data",
         "icon": "shield"
       },
       {
-        "title": "Cost",
-        "desc": "Reduce compute time, lower spend",
+        "title": "Saves Time",
+        "desc": "Less rework, fewer re-runs",
+        "icon": "clock"
+      },
+      {
+        "title": "Cost Efficient",
+        "desc": "Less wasted compute & storage",
         "icon": "coin"
+      },
+      {
+        "title": "Scales Well",
+        "desc": "Holds up as data grows",
+        "icon": "chart"
       }
     ],
     "simple_words_chain": [
-      "Divide",
-      "Compute"
+      "SQL / Analytics Engineering",
+      "Reliable Data"
     ]
   },
-  "raw_llm": "{\"post_text\":\"In healthcare, PySpark turns raw genomic data into actionable insights faster than legacy ETL. The trade\u2011off? More complexity, but distributed speed wins.\",\"hashtags\":\"#PySpark #HealthTech #DataEngineering #CloudArchitecture\",\"infographic\":{\"title\":\"DISPATCHING DATA AT SCALE\",\"subtitle\":\"How PySpark distributes work\",\"badge\":\"PY\",\"problem_heading\":\"THE REAL PROBLEM\",\"problem_points\":[\"Single\u2011threaded slow queries\",\"Memory spikes on large files\",\"Hard to parallelize logic\",\"Debugging distributed failures\"],\"solution_heading\":\"HOW PYSPARK SOLVES IT\",\"pipeline_heading\":\"REAL PIPELINE WITH DISTRIBUTED STEPS\",\"pipeline_steps\":[{\"label\":\"Ingest\",\"icon\":\"cloud\"},{\"label\":\"Partition\",\"icon\":\"puzzle\"},{\"label\":\"Shuffle\",\"icon\":\"arrow_up\"},{\"label\":\"Compute\",\"icon\":\"gear\"},{\"label\":\"Store\",\"icon\":\"database\"}],\"why_heading\":\"WHY THIS MATTERS\",\"why_matters\":[{\"title\":\"Speed\",\"desc\":\"Quicker clinical decision support\",\"icon\":\"rocket\"},{\"title\":\"Scalability\",\"desc\":\"Handle millions of records\",\"icon\":\"scale\"},{\"title\":\"Reliability\",\"desc\":\"Consistent results across nodes\",\"icon\":\"shield\"},{\"title\":\"Cost\",\"desc\":\"Reduce compute time, lower spend\",\"icon\":\"coin\"}],\"mindset_heading\":\"KEY MINDSET OF A DATA ENGINEER\",\"mindset_before\":\"Treat data as a single batch\",\"mindset_after\":\"Think in parallel partitions\",\"simple_words_heading\":\"IN SIMPLE WORDS\",\"simple_words_chain\":[\"Divide\",\"Compute\"],\"tagline\":\"Speed, Scale, Insight\"}}"
+  "raw_llm": "{\n  \"post_text\": \"Myth: One giant fact table solves all queries. Reality: Granular, conformed dimensions drive performance and compliance. Design star schemas with patient\u2011centric facts and reusable dimensions.\",\n  \"hashtags\": \"#DataEngineering #BestPractices #SQL #AnalyticsEngineering\",\n  \"infographic\": {\n    \"title\": \"STAR SCHEMAS IN HEALTHCARE\",\n    \"subtitle\": \"Designing performant, compliant warehouses for patient data\",\n    \"badge\": \"SQL\",\n    \"problem_heading\": \"THE REAL PROBLEM\",\n    \"problem_points\": [\n      \"One\u2011size\u2011fits\u2011all fact tables\",\n      \"Missing conformed dimensions\",\n      \"Non\u2011standardized date keys\",\n      \"Over\u2011loaded grain causing bloat\"\n    ],\n    \"solution_heading\": \"HOW DATA ENGINEERS HANDLE THIS\",\n    \"pipeline_heading\": \"REAL PIPELINE WITH QUALITY CHECKS\",\n    \"pipeline_steps\": [\n      { \"label\": \"Ingest\", \"icon\": \"cloud\" },\n      { \"label\": \"Stage\", \"icon\": \"database\" },\n      { \"label\": \"Model\", \"icon\": \"gear\" },\n      { \"label\": \"Validate\", \"icon\": \"check\" },\n      { \"label\": \"Deploy\", \"icon\": \"rocket\" }\n    ],\n    \"why_heading\": \"WHY THIS MATTERS\",\n    \"why_matters\": [\n      { \"title\": \"Query Speed\", \"desc\": \"Faster joins on star schema\", \"icon\": \"chart\" },\n      { \"title\": \"Regulatory\", \"desc\": \"Easier audit trails\", \"icon\": \"shield\" },\n      { \"title\": \"Cost Efficiency\", \"desc\": \"Reduced compute on scans\", \"icon\": \"coin\" },\n      { \"title\": \"Sc"
 }

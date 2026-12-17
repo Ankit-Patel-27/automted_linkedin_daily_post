@@ -1,33 +1,21 @@
 {
-  "generated_date": "2026-12-15",
+  "generated_date": "2026-12-17",
   "posts_analysed": 16,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
-  "best_format": "myth_vs_reality",
+  "best_format": "achievement",
   "format_avg_scores": {
-    "myth_vs_reality": 0.0,
     "achievement": 0.0,
     "open_to_work": 0.0,
     "concept_explainer": 0.0,
     "insight": 0.0,
     "tip": 0.0,
     "project_spotlight": 0.0,
-    "industry_take": 0.0
+    "industry_take": 0.0,
+    "myth_vs_reality": 0.0
   },
   "posts": [
-    {
-      "date": "2026-11-15",
-      "post_id": "urn:li:share:7527636207992827904",
-      "format_type": "myth_vs_reality",
-      "domain": "AWS",
-      "had_image": true,
-      "preview": "Myth: S3 tagging is optional metadata. Reality: It\u2019s essential for governance and lineage. Use tagging consistently to t...",
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "impressions": 0
-    },
     {
       "date": "2026-11-17",
       "post_id": "urn:li:share:7528379918951510016",
@@ -203,6 +191,18 @@
       "domain": "SQL / Analytics Engineering",
       "had_image": true,
       "preview": "Myth: One giant fact table solves all queries. Reality: Granular, conformed dimensions drive performance and compliance....",
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-17",
+      "post_id": "urn:li:share:7539221996828594176",
+      "format_type": "project_spotlight",
+      "domain": "AWS",
+      "had_image": true,
+      "preview": "\u200b\n\n#DataEngineering #GenAI #Databricks #ProjectShowcase #HealthTech  #AWS #CloudEngineering #AWSCloud...",
       "likes": 0,
       "comments": 0,
       "shares": 0,

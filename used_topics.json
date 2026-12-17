@@ -1,11 +1,5 @@
 [
   {
-    "type": "industry_take",
-    "domain": "pyspark",
-    "topic": "Caching and persistence in Spark - .cache() vs .persist()",
-    "date": "2026-09-07"
-  },
-  {
     "type": "project_spotlight",
     "domain": "sql",
     "topic": "dbt tests and data contracts - enforcing data quality at the model layer",
@@ -238,5 +232,11 @@
     "domain": "sql",
     "topic": "Designing star schemas for healthcare analytics warehouses",
     "date": "2026-12-15"
+  },
+  {
+    "type": "project_spotlight",
+    "domain": "aws",
+    "topic": "Reliable AWS data pipelines start with data quality",
+    "date": "2026-12-17"
   }
 ]

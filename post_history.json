@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-07-09",
-    "post_id": "urn:li:share:7480846057900294144",
-    "format_type": "concept_explainer",
-    "domain": "PySpark",
-    "had_image": true,
-    "preview": "As a data engineer who's worked on building scalable data pipelines, I'm excited to share my experience with PySpark str..."
-  },
-  {
     "date": "2026-07-10",
     "post_id": "urn:li:share:7481208356817403904",
     "format_type": "myth_vs_reality",
@@ -718,5 +710,13 @@
     "domain": "SQL / Analytics Engineering",
     "had_image": true,
     "preview": "Myth: One giant fact table solves all queries. Reality: Granular, conformed dimensions drive performance and compliance...."
+  },
+  {
+    "date": "2026-12-17",
+    "post_id": "urn:li:share:7539221996828594176",
+    "format_type": "project_spotlight",
+    "domain": "AWS",
+    "had_image": true,
+    "preview": "\u200b\n\n#DataEngineering #GenAI #Databricks #ProjectShowcase #HealthTech  #AWS #CloudEngineering #AWSCloud..."
   }
 ]

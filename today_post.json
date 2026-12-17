@@ -1,18 +1,18 @@
 {
-  "text": "Myth: One giant fact table solves all queries. Reality: Granular, conformed dimensions drive performance and compliance. Design star schemas with patient\u2011centric facts and reusable dimensions.\n\n#DataEngineering #BestPractices #SQL #AnalyticsEngineering",
-  "format_type": "myth_vs_reality",
-  "domain": "SQL / Analytics Engineering",
-  "topic": "Designing star schemas for healthcare analytics warehouses",
-  "date": "2026-12-15",
-  "model_used": "openai/gpt-oss-120b",
-  "hashtags": "#DataEngineering #BestPractices #SQL #AnalyticsEngineering",
+  "text": "\u200b\n\n#DataEngineering #GenAI #Databricks #ProjectShowcase #HealthTech  #AWS #CloudEngineering #AWSCloud",
+  "format_type": "project_spotlight",
+  "domain": "AWS",
+  "topic": "Reliable AWS data pipelines start with data quality",
+  "date": "2026-12-17",
+  "model_used": "allam-2-7b",
+  "hashtags": "#DataEngineering #GenAI #Databricks #ProjectShowcase #HealthTech  #AWS #CloudEngineering #AWSCloud",
   "infographic": {
-    "title": "DESIGNING STAR SCHEMAS FOR HEALTHCARE ANALYTICS WAREHOUSES",
-    "subtitle": "A practical look for data engineers working with SQL / Analytics Engineering",
-    "badge": "SQL",
+    "title": "RELIABLE AWS DATA PIPELINES START WITH DATA QUALITY",
+    "subtitle": "A practical look for data engineers working with AWS",
+    "badge": "AWS",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL SQL / ANALYTICS ENGINEERING WORKFLOW",
+    "pipeline_heading": "A REAL AWS WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,19 +27,23 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Source",
+        "label": "Amazon S3",
         "icon": "database"
       },
       {
-        "label": "Model",
+        "label": "Lambda",
         "icon": "gear"
       },
       {
-        "label": "Test",
-        "icon": "check"
+        "label": "Glue",
+        "icon": "refresh"
       },
       {
-        "label": "Serve",
+        "label": "Redshift",
+        "icon": "database"
+      },
+      {
+        "label": "Analytics",
         "icon": "chart"
       }
     ],
@@ -66,9 +70,9 @@
       }
     ],
     "simple_words_chain": [
-      "SQL / Analytics Engineering",
+      "AWS",
       "Reliable Data"
     ]
   },
-  "raw_llm": "{\n  \"post_text\": \"Myth: One giant fact table solves all queries. Reality: Granular, conformed dimensions drive performance and compliance. Design star schemas with patient\u2011centric facts and reusable dimensions.\",\n  \"hashtags\": \"#DataEngineering #BestPractices #SQL #AnalyticsEngineering\",\n  \"infographic\": {\n    \"title\": \"STAR SCHEMAS IN HEALTHCARE\",\n    \"subtitle\": \"Designing performant, compliant warehouses for patient data\",\n    \"badge\": \"SQL\",\n    \"problem_heading\": \"THE REAL PROBLEM\",\n    \"problem_points\": [\n      \"One\u2011size\u2011fits\u2011all fact tables\",\n      \"Missing conformed dimensions\",\n      \"Non\u2011standardized date keys\",\n      \"Over\u2011loaded grain causing bloat\"\n    ],\n    \"solution_heading\": \"HOW DATA ENGINEERS HANDLE THIS\",\n    \"pipeline_heading\": \"REAL PIPELINE WITH QUALITY CHECKS\",\n    \"pipeline_steps\": [\n      { \"label\": \"Ingest\", \"icon\": \"cloud\" },\n      { \"label\": \"Stage\", \"icon\": \"database\" },\n      { \"label\": \"Model\", \"icon\": \"gear\" },\n      { \"label\": \"Validate\", \"icon\": \"check\" },\n      { \"label\": \"Deploy\", \"icon\": \"rocket\" }\n    ],\n    \"why_heading\": \"WHY THIS MATTERS\",\n    \"why_matters\": [\n      { \"title\": \"Query Speed\", \"desc\": \"Faster joins on star schema\", \"icon\": \"chart\" },\n      { \"title\": \"Regulatory\", \"desc\": \"Easier audit trails\", \"icon\": \"shield\" },\n      { \"title\": \"Cost Efficiency\", \"desc\": \"Reduced compute on scans\", \"icon\": \"coin\" },\n      { \"title\": \"Sc"
+  "raw_llm": "\u200b"
 }

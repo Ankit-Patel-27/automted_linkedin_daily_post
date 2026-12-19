@@ -1,18 +1,18 @@
 {
-  "text": "\u200b\n\n#DataEngineering #GenAI #Databricks #ProjectShowcase #HealthTech  #AWS #CloudEngineering #AWSCloud",
-  "format_type": "project_spotlight",
-  "domain": "AWS",
-  "topic": "Reliable AWS data pipelines start with data quality",
-  "date": "2026-12-17",
-  "model_used": "allam-2-7b",
-  "hashtags": "#DataEngineering #GenAI #Databricks #ProjectShowcase #HealthTech  #AWS #CloudEngineering #AWSCloud",
+  "text": "Open to Senior Data Engineer / Data Platform Lead roles in Healthcare. Proving governance with Unity Catalog: secure, compliant, scalable.\n\n#OpenToWork #DataEngineering #Databricks #HealthcareIT",
+  "format_type": "open_to_work",
+  "domain": "Databricks",
+  "topic": "Why Unity Catalog matters - governance for regulated healthcare data",
+  "date": "2026-12-19",
+  "model_used": "openai/gpt-oss-20b",
+  "hashtags": "#OpenToWork #DataEngineering #Databricks #HealthcareIT",
   "infographic": {
-    "title": "RELIABLE AWS DATA PIPELINES START WITH DATA QUALITY",
-    "subtitle": "A practical look for data engineers working with AWS",
-    "badge": "AWS",
+    "title": "WHY UNITY CATALOG MATTERS",
+    "subtitle": "A practical look for data engineers working with Databricks",
+    "badge": "DBX",
     "problem_heading": "THE REAL PROBLEM",
     "solution_heading": "HOW DATA ENGINEERS HANDLE THIS",
-    "pipeline_heading": "A REAL AWS WORKFLOW",
+    "pipeline_heading": "A REAL DATABRICKS WORKFLOW",
     "why_heading": "WHY THIS MATTERS",
     "mindset_heading": "KEY MINDSET OF A DATA ENGINEER",
     "mindset_before": "Anyone can move data around.",
@@ -27,23 +27,19 @@
     ],
     "pipeline_steps": [
       {
-        "label": "Amazon S3",
+        "label": "Raw Data",
         "icon": "database"
       },
       {
-        "label": "Lambda",
+        "label": "Bronze",
         "icon": "gear"
       },
       {
-        "label": "Glue",
+        "label": "Silver",
         "icon": "refresh"
       },
       {
-        "label": "Redshift",
-        "icon": "database"
-      },
-      {
-        "label": "Analytics",
+        "label": "Gold",
         "icon": "chart"
       }
     ],
@@ -70,9 +66,9 @@
       }
     ],
     "simple_words_chain": [
-      "AWS",
+      "Databricks",
       "Reliable Data"
     ]
   },
-  "raw_llm": "\u200b"
+  "raw_llm": "{\"post_text\":\"Open to Senior Data Engineer / Data Platform Lead roles in Healthcare.\\nProving governance with Unity Catalog: secure, compliant, scalable.\",\"hashtags\":\"#OpenToWork #DataEngineering #Databricks #HealthcareIT\",\"infographic\":{\"title\":\"UNITY CATALOG: GOVERNANCE FOR HEALTHCARE DATA\",\"subtitle\":\"Secure, compliant data access at scale\",\"badge\":\"DBX\",\"problem_heading\":\"THE REAL PROBLEM\",\"problem"
 }

@@ -1,11 +1,5 @@
 [
   {
-    "type": "project_spotlight",
-    "domain": "sql",
-    "topic": "dbt tests and data contracts - enforcing data quality at the model layer",
-    "date": "2026-09-08"
-  },
-  {
     "type": "open_to_work",
     "domain": "databricks",
     "topic": "Databricks SQL dashboards for operational analytics",
@@ -238,5 +232,11 @@
     "domain": "aws",
     "topic": "Reliable AWS data pipelines start with data quality",
     "date": "2026-12-17"
+  },
+  {
+    "type": "open_to_work",
+    "domain": "databricks",
+    "topic": "Why Unity Catalog matters - governance for regulated healthcare data",
+    "date": "2026-12-19"
   }
 ]

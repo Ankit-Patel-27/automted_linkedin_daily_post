@@ -40,14 +40,7 @@ jobs:
           LINKEDIN_PERSON_URN:   ${{ secrets.LINKEDIN_PERSON_URN }}
         run: python linkedin_poster.py
 
-      - name: Fetch analytics
-        env:
-          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
-          LINKEDIN_PERSON_URN:   ${{ secrets.LINKEDIN_PERSON_URN }}
-        run: python analytics.py
-        continue-on-error: true
-
-      - name: Success — clear failure report, check token, write weekly report
+      - name: Success — clear failure report and check token
         run: python notify.py success
         continue-on-error: true
 
@@ -57,9 +50,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add used_topics.json post_history.json analytics_report.json \
-                  token_meta.json WEEKLY_REPORT.md today_post.json \
-                  post_image.png expiry_warning.txt 2>/dev/null || true
+          git add used_topics.json post_history.json token_meta.json \
+                  today_post.json post_image.png expiry_warning.txt 2>/dev/null || true
           if [ -f post_image_2.png ]; then
             git add post_image_2.png
           else

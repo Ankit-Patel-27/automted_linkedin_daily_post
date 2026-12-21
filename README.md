@@ -11,21 +11,19 @@ Tailored for Senior Data Engineer / Data Platform Lead roles in Healthcare & Bio
 ```
 .
 ├── post_generator.py              # Generates caption + structured infographic JSON via Groq
-├── image_generator.py             # Renders 6 distinct visual templates with matplotlib
+├── image_generator.py             # Renders 6 distinct visual templates + optional Slide 2
 ├── image_icons.py                 # Pure-matplotlib vector icon library (20 icons)
-├── linkedin_poster.py             # Uploads PNG, publishes UGC post, adds first comment
-├── analytics.py                   # Fetches post engagement stats (last 30 days)
-├── notify.py                      # Writes WEEKLY_REPORT.md, FAILURE_REPORT.md, expiry_warning.txt
+├── linkedin_poster.py             # Uploads PNG(s), publishes UGC post, adds first comment
+├── notify.py                      # Writes FAILURE_REPORT.md and expiry_warning.txt
 ├── requirements.txt
 ├── tests/
 │   ├── test_post_generator.py
 │   └── test_image_generator.py
 └── .github/workflows/
-    ├── daily_post.yml             # Every-5-days posting pipeline
-    └── weekly_analytics.yml       # Monday 9:30 AM IST analytics summary
+    └── daily_post.yml             # Every-5-days posting pipeline
 ```
 
-Generated state/report files committed by Actions: `used_topics.json`, `post_history.json`, `today_post.json`, `post_image.png`, optional `post_image_2.png`, `analytics_report.json`, `token_meta.json`, `WEEKLY_REPORT.md`, `FAILURE_REPORT.md`, and `expiry_warning.txt`.
+Generated state/report files committed by Actions: `used_topics.json`, `post_history.json`, `today_post.json`, `post_image.png`, optional `post_image_2.png`, `token_meta.json`, `FAILURE_REPORT.md`, and `expiry_warning.txt`.
 
 ---
 
@@ -35,10 +33,10 @@ Every post rotates through **6 distinct layouts** (avoiding the last 3 used temp
 
 | Template | Layout & Aspect Ratio | Best For |
 |---|---|---|
-| `infographic_vertical` | Classic tall explainer (`10 × 14.8`, light) | Deep concept explainers & tips |
+| `infographic_vertical` | Classic tall explainer (`10 × 16.4`, light) | Deep concept explainers & tips |
 | `pipeline_blueprint` | Dark-mode architecture blueprint (`12 × 7.2`, landscape) | Pipelines, architecture, project spotlights |
 | `myth_vs_reality` | Split-screen comparison with `VS` badge (`11.5 × 8.2`, landscape) | Myth vs Reality & opinion takes |
-| `numbered_playbook` | Warm editorial `01–04` cheat sheet (`10 × 12.2`, portrait) | Actionable tips & step-by-step guides |
+| `numbered_playbook` | Warm editorial `01–04` cheat sheet (`10 × 13.0`, portrait) | Actionable tips & step-by-step guides |
 | `bento_grid` | Modern square bento-box dashboard (`11 × 11`, square) | Insights, comparisons & summaries |
 | `spotlight_card` | Minimalist dark executive takeaway (`10.8 × 10.8`, square) | Open to work, achievements & hot takes |
 
@@ -66,8 +64,6 @@ In **Settings → Secrets and variables → Actions**, add:
 
 > **Note on Token Expiry:** LinkedIn access tokens expire every 60 days. Update `LINKEDIN_ACCESS_TOKEN` in GitHub Secrets and reset `token_meta.json` (`{"issued_date": "YYYY-MM-DD"}`) after renewing so `expiry_warning.txt` stays accurate.
 
-> **Note on Analytics:** LinkedIn's `/v2/socialActions` endpoint requires appropriate API product permissions; if unauthorized, `analytics.py` logs the HTTP status code and records `0`s safely while reporting `N/A (no engagement data yet)` as the best format.
-
 ---
 
 ## Running Locally & Testing
@@ -78,10 +74,10 @@ pip install -r requirements.txt
 # Run tests
 pytest
 
-# Generate a post + preview its image locally
+# Generate a post + preview its image(s) locally
 export GROQ_API_KEY=your_key_here
 python post_generator.py
-python -c "import json, image_generator; image_generator.get_image_for_post(json.load(open('today_post.json')), 'post_image.png')"
+python -c "import json, image_generator; image_generator.get_images_for_post(json.load(open('today_post.json')))"
 
 # Publish (requires LinkedIn token)
 export LINKEDIN_ACCESS_TOKEN=your_token_here
@@ -94,5 +90,4 @@ python linkedin_poster.py
 ## Monitoring (Repo-Based)
 
 - **`FAILURE_REPORT.md`** — automatically created on workflow failure and deleted on the next successful run.
-- **`WEEKLY_REPORT.md`** — updated every Monday with 30-day engagement metrics and format breakdown.
 - **`expiry_warning.txt`** — created when `token_meta.json` indicates the token is within 7 days of expiry (or expired).

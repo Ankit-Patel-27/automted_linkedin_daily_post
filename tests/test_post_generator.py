@@ -10,7 +10,6 @@ if "groq" not in sys.modules:
 
 import post_generator
 import linkedin_poster
-import analytics
 
 
 class MockMessage:
@@ -189,25 +188,6 @@ def test_add_first_comment_handles_full_urn_and_sql_domain(monkeypatch):
     assert "urn%3Ali%3Ashare%3A123456" in captured["url"]
     assert "ugcPost" not in captured["url"]
     assert "dbt docs" in captured["json"]["message"]["text"]
-
-
-def test_analytics_best_format_handles_all_zero_scores(monkeypatch, tmp_path):
-    monkeypatch.chdir(tmp_path)
-    (tmp_path / "post_history.json").write_text(json.dumps([
-        {
-            "date": str(analytics.date.today()),
-            "post_id": "urn:li:share:999",
-            "format_type": "concept_explainer",
-            "domain": "AWS",
-        }
-    ]))
-    monkeypatch.setattr(
-        analytics,
-        "fetch_post_stats",
-        lambda token, post_id: {"likes": 0, "comments": 0, "shares": 0, "impressions": 0},
-    )
-    report = analytics.build_report("dummy-token")
-    assert report["best_format"] == "N/A (no engagement data yet)"
 
 
 def test_merge_explanation_slide_requires_explicit_flag_and_items():

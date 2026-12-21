@@ -263,31 +263,47 @@ JSON_SCHEMA = """{
     "simple_words_heading": string,   // usually "IN SIMPLE WORDS"
     "simple_words_chain": [string, string],  // 2 short phrases, <=2 words each, forming a "X -> Y" takeaway
     "tagline": string                 // short closing line, <=8 words, e.g. "Better data. Better insights. Better impact."
+  },
+  "explanation_slide": {
+    "needed": boolean,                // true ONLY when Slide 1 has technical steps, concepts, or trade-offs that benefit from a clear Slide 2 breakdown; false for simple/self-contained posts (e.g. open_to_work, brief takes)
+    "title": string,                  // bold Slide 2 headline, 3-7 words, ALL CAPS, e.g. "HOW EACH STEP WORKS"
+    "subtitle": string,               // one-line bridge from Slide 1, <=14 words
+    "items": [                        // 3-5 items explaining Slide 1's steps, concepts, or comparisons (leave [] if needed is false)
+      {
+        "label": string,              // short concept/step name matching Slide 1, <=4 words
+        "detail": string,             // clear plain-English explanation, 1-2 short sentences, <=28 words
+        "example": string             // optional concrete tool/config/real-world example, <=14 words (or "")
+      }
+    ],
+    "takeaway": string                // practical rule of thumb closing Slide 2, <=16 words
   }
 }"""
 
 ICON_HINT = ", ".join(ALLOWED_ICONS)
 
 
-def get_available_models(api_key: str) -> list:
-    """
-    Fetch available models from Groq API.
-    Returns a list of model objects.
-    """
-    url = "https://api.groq.com/openai/v1/models"
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
-    
-    try:
-        response = requests.get(url, headers=headers)
-        response.raise_for_status()
-        data = response.json()
-        return data.get("data", [])
-    except requests.exceptions.RequestException as e:
-        print(f"Error fetching models from Groq API: {e}")
-        return []
+# -- Visual template & theme rotation -------------------------------------
+VISUAL_TEMPLATES = [
+    "infographic_vertical",
+    "pipeline_blueprint",
+    "myth_vs_reality",
+    "numbered_playbook",
+    "bento_grid",
+    "spotlight_card",
+]
+
+VISUAL_THEMES = ["domain", "ocean", "emerald", "violet", "amber", "crimson"]
+
+FORMAT_TEMPLATE_AFFINITY = {
+    "myth_vs_reality":   ["myth_vs_reality", "bento_grid", "spotlight_card"],
+    "concept_explainer": ["pipeline_blueprint", "infographic_vertical", "bento_grid"],
+    "tip":               ["numbered_playbook", "bento_grid", "infographic_vertical"],
+    "project_spotlight": ["pipeline_blueprint", "spotlight_card", "numbered_playbook"],
+    "achievement":       ["spotlight_card", "numbered_playbook", "bento_grid"],
+    "industry_take":     ["spotlight_card", "myth_vs_reality", "bento_grid"],
+    "open_to_work":      ["spotlight_card", "bento_grid", "numbered_playbook"],
+    "insight":           ["bento_grid", "spotlight_card", "infographic_vertical"],
+}
 
 
 def get_available_models(api_key: str) -> list:
@@ -314,10 +330,8 @@ def get_available_models(api_key: str) -> list:
 # Known-good Groq chat/text models, in priority order. This list is the
 # primary source of truth - we no longer trust "first model returned by
 # /models" because that list also contains whisper/tts/guard/vision-preview
-# models that either can't do plain chat JSON output or are gated behind a
-# separate terms-acceptance step on Groq's console, which caused silent
-# failures. Kept in priority order: prefer the strongest currently-supported
-# models first, then fall back down the list.
+# or heavy reasoning models that either can't do plain chat JSON output,
+# burn max_tokens on thinking traces, or require separate terms acceptance.
 PREFERRED_MODELS = [
     "llama-3.3-70b-versatile",
     "llama-3.1-70b-versatile",
@@ -329,11 +343,13 @@ PREFERRED_MODELS = [
 ]
 
 # Substrings that mark a model as unsuitable for this plain-text/JSON task
-# (audio, moderation/guard, vision-only, embeddings, TTS, or explicitly
-# marked preview/gated) - these are excluded even if returned by /models.
+# (audio, moderation/guard, vision-only, embeddings, TTS, or reasoning models
+# that consume max_tokens with hidden thinking output and truncate JSON).
 _EXCLUDE_SUBSTRINGS = [
     "whisper", "tts", "guard", "vision", "image", "multimodal",
     "embed", "moderation", "prompt-guard",
+    "gpt-oss", "deepseek-r1", "qwq", "reasoning", "orpheus", "playai",
+    "compound",
 ]
 
 
@@ -391,9 +407,9 @@ def call_groq_with_fallback(client, model_candidates: list, **create_kwargs):
     """
     Try each candidate model in order until one succeeds. Handles the
     real-world Groq failure modes we've hit: a model being decommissioned,
-    a model requiring separate terms acceptance on the console, or a model
-    being temporarily unavailable. Raises the last error if every
-    candidate fails.
+    a model requiring separate terms acceptance on the console, a model
+    rejecting response_format, or a model being temporarily unavailable.
+    Raises the last error if every candidate fails.
     """
     last_error = None
     for i, model in enumerate(model_candidates):
@@ -404,6 +420,19 @@ def call_groq_with_fallback(client, model_candidates: list, **create_kwargs):
             return response, model
         except Exception as e:
             msg = str(e).lower()
+            # If the model rejects JSON response_format, retry once without it.
+            if "response_format" in create_kwargs and (
+                "response_format" in msg or "json_object" in msg or "json mode" in msg
+            ):
+                try:
+                    retry_kwargs = {k: v for k, v in create_kwargs.items() if k != "response_format"}
+                    response = client.chat.completions.create(model=model, **retry_kwargs)
+                    print(f"✓ Used model '{model}' without response_format")
+                    return response, model
+                except Exception as e2:
+                    e = e2
+                    msg = str(e).lower()
+
             reason = "error"
             if "decommission" in msg or "deprecat" in msg:
                 reason = "decommissioned"
@@ -429,14 +458,26 @@ def load_used_topics(path="used_topics.json"):
     return []
 
 
-def save_used_topic(format_type, domain, topic, path="used_topics.json"):
+def save_used_topic(
+    format_type,
+    domain,
+    topic,
+    path="used_topics.json",
+    visual_template: str | None = None,
+    visual_theme: str | None = None,
+):
     topics = load_used_topics(path)
-    topics.append({
+    entry = {
         "type": format_type,
         "domain": domain,
         "topic": topic,
         "date": str(date.today()),
-    })
+    }
+    if visual_template:
+        entry["visual_template"] = visual_template
+    if visual_theme:
+        entry["visual_theme"] = visual_theme
+    topics.append(entry)
     # Keep last 40 entries
     topics = topics[-40:]
     with open(path, "w") as f:
@@ -450,6 +491,30 @@ def pick_format(used_topics):
     if not available:
         available = POST_FORMATS
     return random.choice(available)
+
+
+def pick_visual_template(used_topics, format_type: str | None = None) -> str:
+    """Pick a visual template not used in the last 3 posts, preferring affinity."""
+    recent_templates = [
+        t.get("visual_template") for t in used_topics[-3:] if t.get("visual_template")
+    ]
+    preferred = [
+        tpl for tpl in FORMAT_TEMPLATE_AFFINITY.get(format_type or "", [])
+        if tpl not in recent_templates
+    ]
+    if preferred:
+        return random.choice(preferred)
+    available = [tpl for tpl in VISUAL_TEMPLATES if tpl not in recent_templates]
+    return random.choice(available or VISUAL_TEMPLATES)
+
+
+def pick_visual_theme(used_topics) -> str:
+    """Pick a color theme variant not used in the last 2 posts."""
+    recent_themes = [
+        t.get("visual_theme") for t in used_topics[-2:] if t.get("visual_theme")
+    ]
+    available = [th for th in VISUAL_THEMES if th not in recent_themes]
+    return random.choice(available or VISUAL_THEMES)
 
 
 def pick_hashtags(format_type: str, domain: str) -> str:
@@ -495,17 +560,20 @@ def sanitize_text(s: str, default_hashtags: str = "") -> str:
 def sanitize_post_text(s: str, default_hashtags: str) -> str:
     """Sanitize raw model output into a LinkedIn-ready post text.
 
-    - Remove fenced code blocks
+    - Remove reasoning blocks and zero-width characters
+    - Remove fenced code blocks and markdown styling
     - Strip malformed JSON wrappers, duplicate post_text chunks, and stray braces/quotes
-    - Collapse extra blank lines
-    - Ensure hashtags are on the last line
-    - Keep the final caption concise and image-friendly
+    - Preserve intentional line breaks while collapsing excess blank lines
+    - Ensure 4-6 hashtags sit cleanly on the last line
+    - Cap caption body length at 80 words so the graphic stays the hero
     """
     if not s:
         return ""
 
-    s = s.strip()
     s = strip_reasoning_blocks(s)
+    # Strip invisible zero-width chars that caused blank previews in post_history
+    s = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", s)
+    s = s.strip()
     s = s.replace("\\n", "\n").replace('\\"', '"').replace("\\'", "'")
 
     # Remove fenced code blocks ``` ``` and ```lang
@@ -513,7 +581,7 @@ def sanitize_post_text(s: str, default_hashtags: str) -> str:
     s = re.sub(r"`", "", s)
     s = s.replace("**", "")
 
-    # Drop common malformed JSON wrappers repeatedly produced by the model.
+    # Drop common malformed JSON wrappers repeatedly produced by models.
     s = re.sub(r'(?s)^\s*\{\s*"?post_text"?\s*:\s*', '', s, count=1)
     s = re.sub(r'(?s)\{\s*"?post_text"?\s*:\s*', '', s)
     s = re.sub(r'(?s)\{\s*"?image_prompt"?\s*:\s*', '', s)
@@ -521,38 +589,70 @@ def sanitize_post_text(s: str, default_hashtags: str) -> str:
     s = re.sub(r'(?s)\s*\}\s*$', '', s)
     s = re.sub(r'(?s)\s*"\s*\}\s*', '', s)
 
-    # Trim stray leading/trailing quotes/braces caused by mixed JSON and text output.
-    s = re.sub(r'(?s)^\s*[{\[]+', '', s)
-    s = re.sub(r'(?s)[}\]]+\s*$', '', s)
+    # Drop any leftover curly braces from leaked JSON fragments
+    s = s.replace("{", "").replace("}", "")
+
+    # Trim stray leading/trailing quotes/brackets caused by mixed JSON and text output.
+    s = re.sub(r'(?s)^\s*[\[]+', '', s)
+    s = re.sub(r'(?s)[\]]+\s*$', '', s)
     s = re.sub(r'(?s)^\s*[\"\']+', '', s)
     s = re.sub(r'(?s)[\"\']+\s*$', '', s)
 
-    # Collapse excessive blank lines
-    s = re.sub(r"\n\s*\n+", "\n\n", s).strip()
+    # Drop leftover wrapper labels like "Title:" / "Caption:" at the very start
+    s = re.sub(r'(?im)^\s*(title|caption|post)\s*:\s*', '', s)
 
-    # Extract hashtags and remove them from body
-    tags = re.findall(r"(?:#\w[\w-]*)", s)
-    body = re.sub(r"(?:#\w[\w-]*)", "", s).strip()
+    # Extract hashtags (deduplicated, preserving order) and remove from body
+    seen_tags = set()
+    tags = []
+    for t in re.findall(r"(?:#\w[\w-]*)", s):
+        tl = t.lower()
+        if tl not in seen_tags:
+            seen_tags.add(tl)
+            tags.append(t)
+    body = re.sub(r"(?:#\w[\w-]*)", "", s)
 
-    # Prefer default hashtags if none found or too many/too few
+    # Prefer model hashtags only if count is 4-6; otherwise fall back
     if 4 <= len(tags) <= 6:
-        hashtags_line = " ".join(tags[:6])
+        hashtags_line = " ".join(tags)
     else:
-        hashtags_line = default_hashtags
+        default_tags = re.findall(r"(?:#\w[\w-]*)", default_hashtags or "")
+        dedup_defaults = []
+        seen_def = set()
+        for t in default_tags:
+            if t.lower() not in seen_def:
+                seen_def.add(t.lower())
+                dedup_defaults.append(t)
+        hashtags_line = " ".join(dedup_defaults[:6]) if dedup_defaults else (default_hashtags or "").strip()
 
-    # Keep posts concise and visually oriented.
+    # Preserve intentional line breaks while normalizing horizontal whitespace
+    cleaned_lines = [re.sub(r"[ \t]+", " ", line).strip() for line in body.splitlines()]
+    body = "\n".join(cleaned_lines)
+    body = re.sub(r"\n{3,}", "\n\n", body).strip()
+
+    # Keep captions concise and visually oriented (cap at 80 words)
     words = body.split()
     if len(words) > 80:
         truncated = " ".join(words[:80])
         m = re.search(r"(.+[\.\!\?])\s+[^\.\!\?]*$", truncated)
-        if m:
-            body = m.group(1)
-        else:
-            body = truncated
+        body = m.group(1) if m else truncated
 
-    body = re.sub(r'\s+', ' ', body).strip()
-    final = body.rstrip() + "\n\n" + hashtags_line
-    return final
+    if not body:
+        return hashtags_line
+    return body.rstrip() + "\n\n" + hashtags_line
+
+
+def build_fallback_caption(topic: str, domain_label: str, fmt_type: str) -> str:
+    """Safe non-empty caption if the LLM returns blank/malformed post_text."""
+    short_topic = topic.split(" - ")[0].split(" – ")[0].strip()
+    if fmt_type == "open_to_work":
+        return (
+            f"{short_topic} — one of the core areas I focus on in Healthcare & Biotech data platforms.\n"
+            f"Open to Senior Data Engineer and Data Platform Lead roles."
+        )
+    return (
+        f"{short_topic}.\n"
+        f"Here is a quick {domain_label} breakdown of why it matters and how it works in production."
+    )
 
 
 
@@ -599,25 +699,87 @@ def extract_json_string_value(s: str, field: str) -> str | None:
         return None
 
 
+def _extract_json_string_array(s: str, field: str) -> list[str] | None:
+    """Recover a JSON array of strings from partially truncated output."""
+    match = re.search(rf'"{field}"\s*:\s*\[(.*?)\]', s, re.DOTALL)
+    if not match:
+        return None
+    items = []
+    for m in re.finditer(r'"((?:\\.|[^"\\])*)"', match.group(1)):
+        try:
+            items.append(json.loads(f'"{m.group(1)}"'))
+        except Exception:
+            continue
+    return items or None
+
+
+def _recover_partial_infographic(s: str) -> dict | None:
+    """Best-effort recovery of infographic fields from truncated JSON."""
+    info = {}
+    str_fields = (
+        "title", "subtitle", "badge", "problem_heading", "solution_heading",
+        "pipeline_heading", "why_heading", "mindset_heading", "mindset_before",
+        "mindset_after", "simple_words_heading", "tagline",
+    )
+    # Search inside the "infographic" slice if present so top-level keys don't collide.
+    idx = s.find('"infographic"')
+    scope = s[idx:] if idx != -1 else s
+
+    for f in str_fields:
+        val = extract_json_string_value(scope, f)
+        if val:
+            info[f] = val
+    for lf in ("problem_points", "simple_words_chain"):
+        arr = _extract_json_string_array(scope, lf)
+        if arr:
+            info[lf] = arr
+    return info or None
+
+
 def extract_json_from_text(s: str) -> str | None:
     """Try to extract a JSON object substring from a model response.
 
-    Returns the JSON string if found, else None.
+    Handles markdown code fences, surrounding prose, and partial/truncated JSON
+    (recovering post_text, hashtags, and available infographic fields).
     """
+    if not s:
+        return None
+
+    candidate = s.strip()
+    # Strip ```json ... ``` or ``` ... ``` fences if present
+    fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", candidate, re.IGNORECASE)
+    if fence:
+        candidate = fence.group(1).strip()
+
     # First try direct parse
     try:
-        json.loads(s)
-        return s
+        parsed = json.loads(candidate)
+        if isinstance(parsed, dict):
+            return json.dumps(parsed)
     except Exception:
         pass
 
-    # Try to recover a structured payload even when the model returns
-    # malformed nested JSON or duplicated post_text fragments.
+    # Next try the outermost { ... } substring (handles prose before/after JSON)
+    start = candidate.find("{")
+    end = candidate.rfind("}")
+    if start != -1 and end > start:
+        try:
+            parsed = json.loads(candidate[start : end + 1])
+            if isinstance(parsed, dict):
+                return json.dumps(parsed)
+        except Exception:
+            pass
+
+    # Fallback: recover individual fields from malformed or truncated JSON
     recovered = {}
     for field in ("post_text", "hashtags"):
-        value = extract_json_string_value(s, field)
+        value = extract_json_string_value(candidate, field)
         if value is not None:
             recovered[field] = value
+
+    partial_info = _recover_partial_infographic(candidate)
+    if partial_info:
+        recovered["infographic"] = partial_info
 
     if recovered:
         return json.dumps(recovered)
@@ -750,6 +912,39 @@ def merge_infographic(parsed_info, topic: str, domain_key: str, domain_label: st
     return out
 
 
+def merge_explanation_slide(parsed_exp) -> dict:
+    """Validate optional Slide 2 explanation payload.
+
+    Only marks `needed=True` when the model explicitly requests it AND provides
+    at least 2 valid explanation items — never invents filler Slide 2s.
+    """
+    if not isinstance(parsed_exp, dict) or parsed_exp.get("needed") is not True:
+        return {"needed": False, "title": "", "subtitle": "", "items": [], "takeaway": ""}
+
+    raw_items = parsed_exp.get("items")
+    items = []
+    if isinstance(raw_items, list):
+        for it in raw_items[:5]:
+            if not isinstance(it, dict):
+                continue
+            label = str(it.get("label") or "").strip()[:48]
+            detail = str(it.get("detail") or "").strip()[:220]
+            example = str(it.get("example") or "").strip()[:110]
+            if label and detail:
+                items.append({"label": label, "detail": detail, "example": example})
+
+    if len(items) < 2:
+        return {"needed": False, "title": "", "subtitle": "", "items": [], "takeaway": ""}
+
+    return {
+        "needed": True,
+        "title": str(parsed_exp.get("title") or "HOW IT ACTUALLY WORKS").strip()[:64],
+        "subtitle": str(parsed_exp.get("subtitle") or "A closer look at the concepts in Slide 1").strip()[:110],
+        "items": items,
+        "takeaway": str(parsed_exp.get("takeaway") or "").strip()[:120],
+    }
+
+
 def generate_post(api_key: str) -> dict:
     # Build an ordered list of models to try (see call_groq_with_fallback below)
     model_candidates = select_model_candidates(api_key)
@@ -759,8 +954,10 @@ def generate_post(api_key: str) -> dict:
     used   = load_used_topics()
     fmt    = pick_format(used)
     domain, topic = pick_domain_and_topic(used)
+    visual_template = pick_visual_template(used, fmt["type"])
+    visual_theme    = pick_visual_theme(used)
 
-    default_hashtags = HASHTAG_SETS[fmt["type"]] + "  " + DOMAIN_HASHTAGS[domain["domain"]]
+    default_hashtags = pick_hashtags(fmt["type"], domain["domain"])
 
     system_prompt = f"""You are a LinkedIn ghostwriter and infographic content designer specialising in data engineering and cloud careers.
 You produce two things for each post: (1) a short LinkedIn caption, and (2) the structured content for a premium, multi-section
@@ -792,6 +989,11 @@ Tie every infographic field to the specific topic above — no generic filler. F
 so the layout doesn't overflow. pipeline_steps should reflect a real, ordered technical flow for this topic (e.g. real AWS/Databricks/
 Spark/SQL service or step names). why_matters must have exactly 4 items.
 
+Optional Slide 2 (`explanation_slide`):
+- Set `needed: true` ONLY when Slide 1 introduces technical steps, architectures, concepts, or myth-vs-reality claims that genuinely benefit from short, concrete explanations + examples on a second image.
+- Set `needed: false` (and `items: []`) when Slide 1 is already self-explanatory (e.g., short `open_to_work`, brief opinion, or straightforward achievement highlight).
+- When `needed: true`, make each `items` entry directly explain a step or concept shown on Slide 1 with real engineering specifics.
+
 IMPORTANT: Output JSON only (no surrounding text, no markdown fences). The JSON schema must be:
 {JSON_SCHEMA}
 
@@ -806,10 +1008,11 @@ Use the hashtags provided earlier if helpful: {default_hashtags}
             {"role": "user", "content": user_prompt},
         ],
         temperature=0.85,
-        max_tokens=1500,
+        max_tokens=2800,
+        response_format={"type": "json_object"},
     )
 
-    raw = response.choices[0].message.content.strip()
+    raw = (response.choices[0].message.content or "").strip()
     raw = strip_reasoning_blocks(raw)
 
     # Try to parse structured JSON from the model
@@ -817,6 +1020,7 @@ Use the hashtags provided earlier if helpful: {default_hashtags}
     post_text = None
     hashtags = None
     infographic_raw = None
+    explanation_raw = None
 
     json_str = extract_json_from_text(raw)
     if json_str:
@@ -825,6 +1029,7 @@ Use the hashtags provided earlier if helpful: {default_hashtags}
             post_text = parsed.get("post_text")
             hashtags = parsed.get("hashtags")
             infographic_raw = parsed.get("infographic")
+            explanation_raw = parsed.get("explanation_slide")
         except Exception:
             parsed = None
 
@@ -833,16 +1038,33 @@ Use the hashtags provided earlier if helpful: {default_hashtags}
         post_text = raw
         hashtags = None
         infographic_raw = None
+        explanation_raw = None
 
-    # Sanitize post_text and ensure hashtags line
+    # Sanitize post_text and guarantee a non-empty caption body
     final_hashtags = hashtags if isinstance(hashtags, str) and hashtags.strip() else default_hashtags
-    post_text_sanitized = sanitize_post_text(post_text, final_hashtags)
+    post_text_sanitized = sanitize_post_text(post_text or "", final_hashtags)
+    body_only = re.sub(r"(?:#\w[\w-]*)", "", post_text_sanitized).strip()
+    if len(body_only.split()) < 4:
+        fallback_body = build_fallback_caption(topic, domain["label"], fmt["type"])
+        post_text_sanitized = sanitize_post_text(fallback_body, final_hashtags)
+
+    # Keep the normalized hashtags line consistent with post_text
+    tag_matches = re.findall(r"(?:#\w[\w-]*)", post_text_sanitized)
+    if tag_matches:
+        final_hashtags = " ".join(tag_matches[:6])
 
     # Merge model infographic content over a safe fallback so the renderer
     # always gets a complete, on-topic payload even on partial LLM output.
     infographic = merge_infographic(infographic_raw, topic, domain["domain"], domain["label"], fmt["type"])
+    explanation_slide = merge_explanation_slide(explanation_raw)
 
-    save_used_topic(fmt["type"], domain["domain"], topic)
+    save_used_topic(
+        fmt["type"],
+        domain["domain"],
+        topic,
+        visual_template=visual_template,
+        visual_theme=visual_theme,
+    )
 
     result = {
         "text": post_text_sanitized,
@@ -851,8 +1073,11 @@ Use the hashtags provided earlier if helpful: {default_hashtags}
         "topic": topic,
         "date": str(date.today()),
         "model_used": model,
+        "visual_template": visual_template,
+        "visual_theme": visual_theme,
         "hashtags": final_hashtags,
         "infographic": infographic,
+        "explanation_slide": explanation_slide,
         "raw_llm": raw,
     }
 
@@ -866,11 +1091,12 @@ if __name__ == "__main__":
 
     result = generate_post(api_key)
     print(f"\n{'='*60}")
-    print(f"Format : {result['format_type']}")
-    print(f"Domain : {result['domain']}")
-    print(f"Topic  : {result['topic']}")
-    print(f"Date   : {result['date']}")
-    print(f"Model  : {result['model_used']}")
+    print(f"Format  : {result['format_type']}")
+    print(f"Domain  : {result['domain']}")
+    print(f"Topic   : {result['topic']}")
+    print(f"Visual  : {result['visual_template']} ({result['visual_theme']})")
+    print(f"Date    : {result['date']}")
+    print(f"Model   : {result['model_used']}")
     print(f"{'='*60}\n")
     print(result["text"])
 

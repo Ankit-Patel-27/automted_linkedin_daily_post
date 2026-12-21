@@ -10,10 +10,14 @@ import requests
 from datetime import date, timedelta
 
 
+HTTP_TIMEOUT = 20
+
+
 def get_member_urn(access_token: str) -> str:
     r = requests.get(
         "https://api.linkedin.com/v2/userinfo",
-        headers={"Authorization": f"Bearer {access_token}"}
+        headers={"Authorization": f"Bearer {access_token}"},
+        timeout=HTTP_TIMEOUT,
     )
     if r.status_code == 200:
         sub = r.json().get("sub", "")
@@ -21,7 +25,8 @@ def get_member_urn(access_token: str) -> str:
             return f"urn:li:person:{sub}"
     r2 = requests.get(
         "https://api.linkedin.com/v2/me",
-        headers={"Authorization": f"Bearer {access_token}"}
+        headers={"Authorization": f"Bearer {access_token}"},
+        timeout=HTTP_TIMEOUT,
     )
     if r2.status_code == 200:
         mid = r2.json().get("id", "")
@@ -45,12 +50,19 @@ def fetch_post_stats(access_token: str, post_id: str) -> dict:
 
     stats = {"likes": 0, "comments": 0, "shares": 0, "impressions": 0}
 
-    # post_history stores the LinkedIn share URN directly, so use that exact value.
-    encoded_id = requests.utils.quote(post_id, safe="")
-    r = requests.get(
-        f"https://api.linkedin.com/v2/socialActions/{encoded_id}",
-        headers=headers
-    )
+    # post_history stores the LinkedIn share URN directly; prefix only if raw id.
+    target_urn = post_id if post_id.startswith("urn:li:") else f"urn:li:ugcPost:{post_id}"
+    encoded_id = requests.utils.quote(target_urn, safe="")
+    try:
+        r = requests.get(
+            f"https://api.linkedin.com/v2/socialActions/{encoded_id}",
+            headers=headers,
+            timeout=HTTP_TIMEOUT,
+        )
+    except requests.exceptions.RequestException as e:
+        print(f"  ⚠ Analytics fetch error for {post_id}: {e}")
+        return stats
+
     if r.status_code == 200:
         data = r.json()
         stats["likes"] = (
@@ -74,6 +86,8 @@ def fetch_post_stats(access_token: str, post_id: str) -> dict:
             or data.get("impressions", 0)
             or 0
         )
+    else:
+        print(f"  ⚠ socialActions returned {r.status_code} for {post_id}: {r.text[:160]}")
 
     return stats
 
@@ -117,7 +131,13 @@ def build_report(access_token: str) -> dict:
         ft: round(v["total_score"] / v["count"], 1)
         for ft, v in format_scores.items()
     }
-    best_format = max(format_avg, key=format_avg.get) if format_avg else "N/A"
+    total_score = sum(format_avg.values())
+    if not format_avg:
+        best_format = "N/A"
+    elif total_score == 0:
+        best_format = "N/A (no engagement data yet)"
+    else:
+        best_format = max(format_avg, key=format_avg.get)
 
     report = {
         "generated_date": str(date.today()),

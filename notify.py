@@ -24,10 +24,15 @@ def check_token_expiry():
         print("✓ Token issue date recorded")
         return
 
-    with open(meta_path) as f:
-        meta = json.load(f)
-
-    issued    = datetime.strptime(meta.get("issued_date", str(date.today())), "%Y-%m-%d").date()
+    try:
+        with open(meta_path) as f:
+            meta = json.load(f)
+        issued = datetime.strptime(meta.get("issued_date", str(date.today())), "%Y-%m-%d").date()
+    except (json.JSONDecodeError, ValueError, OSError) as e:
+        print(f"⚠ Invalid {meta_path} ({e}) — resetting issued_date to today")
+        issued = date.today()
+        with open(meta_path, "w") as f:
+            json.dump({"issued_date": str(issued)}, f)
     expiry    = issued + timedelta(days=60)
     days_left = (expiry - date.today()).days
 

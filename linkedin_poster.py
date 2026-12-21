@@ -1,10 +1,9 @@
 """
 LinkedIn Publisher
-- Technical posts (Databricks/AWS/PySpark/SQL) → architecture diagram
-- All other posts → branded card via card_generator.py
-- Every post gets an image
+- Generates a rotating visual template via image_generator.py for every post
+- Optionally attaches Slide 2 (post_image_2.png) explaining Slide 1 when needed
 - Retry logic (3 attempts, 30s delay)
-- Auto-adds first comment with resource link for technical posts
+- Auto-adds first comment with resource link for technical domains
 """
 
 from __future__ import annotations
@@ -16,24 +15,25 @@ import requests
 from datetime import date
 
 
-TECHNICAL_DOMAINS = {"Databricks", "AWS", "PySpark", "SQL / dbt"}
+TECHNICAL_DOMAINS = {"Databricks", "AWS", "PySpark", "SQL / Analytics Engineering", "SQL / dbt"}
 
 MAX_RETRIES  = 3
 RETRY_DELAY  = 30
+HTTP_TIMEOUT = 30
 
 
 # ── Member URN ─────────────────────────────────────────────────────────────────
 
 def get_member_urn(access_token: str) -> str:
     headers = {"Authorization": f"Bearer {access_token}"}
-    r = requests.get("https://api.linkedin.com/v2/userinfo", headers=headers)
+    r = requests.get("https://api.linkedin.com/v2/userinfo", headers=headers, timeout=HTTP_TIMEOUT)
     if r.status_code == 200:
         sub = r.json().get("sub", "")
         if sub:
             urn = f"urn:li:person:{sub}"
             print(f"✓ URN from userinfo: {urn}")
             return urn
-    r2 = requests.get("https://api.linkedin.com/v2/me", headers=headers)
+    r2 = requests.get("https://api.linkedin.com/v2/me", headers=headers, timeout=HTTP_TIMEOUT)
     if r2.status_code == 200:
         mid = r2.json().get("id", "")
         if mid:
@@ -50,17 +50,16 @@ def get_member_urn(access_token: str) -> str:
 # ── Image preparation ──────────────────────────────────────────────────────────
 
 
-def prepare_image(post_data: dict) -> str | None:
-    """
-    Returns path to a PNG ready for upload, or None on failure.
-    - Technical domain → convert architecture SVG to PNG
-    - All other formats → generate a branded card PNG
-    """
-    domain = post_data.get("domain", "")
+def prepare_images(post_data: dict) -> list[str]:
+    """Render Slide 1 (and optional Slide 2 explanation) and return PNG paths."""
+    from image_generator import get_images_for_post
+    return get_images_for_post(post_data, "post_image.png", "post_image_2.png")
 
-    from image_generator import get_image_for_post
-    success = get_image_for_post(post_data, "post_image.png")
-    return "post_image.png" if success else None
+
+def prepare_image(post_data: dict) -> str | None:
+    """Backward-compat helper returning the primary PNG path, or None on failure."""
+    imgs = prepare_images(post_data)
+    return imgs[0] if imgs else None
 
 
 # ── LinkedIn image upload ──────────────────────────────────────────────────────
@@ -74,6 +73,7 @@ def upload_image(access_token: str, person_urn: str, png_path: str) -> str | Non
     reg = requests.post(
         "https://api.linkedin.com/v2/assets?action=registerUpload",
         headers=headers,
+        timeout=HTTP_TIMEOUT,
         json={
             "registerUploadRequest": {
                 "recipes": ["urn:li:digitalmediaRecipe:feedshare-image"],
@@ -97,7 +97,8 @@ def upload_image(access_token: str, person_urn: str, png_path: str) -> str | Non
         up = requests.put(
             upload_url,
             headers={"Authorization": f"Bearer {access_token}", "Content-Type": "image/png"},
-            data=f.read()
+            data=f.read(),
+            timeout=HTTP_TIMEOUT,
         )
     if up.status_code in (200, 201):
         print(f"✓ Image uploaded: {asset_urn}")
@@ -109,23 +110,42 @@ def upload_image(access_token: str, person_urn: str, png_path: str) -> str | Non
 
 # ── Publish ────────────────────────────────────────────────────────────────────
 
-def publish_post(access_token: str, person_urn: str, text: str, asset_urn: str | None) -> str:
+def publish_post(
+    access_token: str,
+    person_urn: str,
+    text: str,
+    asset_urns: list[str] | str | None,
+    title: str = "Data Engineering",
+    description: str = "Data Engineering Visual",
+) -> str:
     headers = {
         "Authorization": f"Bearer {access_token}",
         "Content-Type": "application/json",
         "X-Restli-Protocol-Version": "2.0.0",
     }
 
-    if asset_urn:
+    if isinstance(asset_urns, str):
+        urn_list = [asset_urns] if asset_urns else []
+    elif asset_urns:
+        urn_list = [u for u in asset_urns if u]
+    else:
+        urn_list = []
+
+    if urn_list:
+        media_items = []
+        for idx, urn in enumerate(urn_list):
+            item_title = title if idx == 0 else f"{title[:88]} — Explained"
+            item_desc = description if idx == 0 else f"Detailed explanation for: {description[:170]}"
+            media_items.append({
+                "status": "READY",
+                "description": {"text": item_desc[:200]},
+                "media": urn,
+                "title": {"text": item_title[:100]},
+            })
         share_content = {
             "shareCommentary": {"text": text},
             "shareMediaCategory": "IMAGE",
-            "media": [{
-                "status": "READY",
-                "description": {"text": "Data Engineering Visual"},
-                "media": asset_urn,
-                "title": {"text": "Data Engineering"},
-            }]
+            "media": media_items,
         }
     else:
         share_content = {
@@ -144,7 +164,7 @@ def publish_post(access_token: str, person_urn: str, text: str, asset_urn: str |
         print(f"  Publish attempt {attempt}/{MAX_RETRIES}...")
         resp = requests.post(
             "https://api.linkedin.com/v2/ugcPosts",
-            headers=headers, json=payload
+            headers=headers, json=payload, timeout=HTTP_TIMEOUT,
         )
         if resp.status_code == 201:
             post_id = resp.headers.get("x-restli-id", "unknown")
@@ -168,13 +188,16 @@ def add_first_comment(access_token: str, post_id: str, person_urn: str, domain: 
         "Databricks": "📚 Databricks docs: https://docs.databricks.com",
         "AWS":        "📚 AWS Data & Analytics: https://aws.amazon.com/big-data/",
         "PySpark":    "📚 PySpark docs: https://spark.apache.org/docs/latest/api/python/",
+        "SQL / Analytics Engineering": "📚 dbt docs: https://docs.getdbt.com",
         "SQL / dbt":  "📚 dbt docs: https://docs.getdbt.com",
     }
     comment_text = links.get(domain, "")
-    if not comment_text:
+    if not comment_text or not post_id or post_id == "unknown":
         return
 
-    encoded = requests.utils.quote(f"urn:li:ugcPost:{post_id}", safe="")
+    # LinkedIn returns full URNs like urn:li:share:... — avoid double-prefixing.
+    target_urn = post_id if post_id.startswith("urn:li:") else f"urn:li:ugcPost:{post_id}"
+    encoded = requests.utils.quote(target_urn, safe="")
     resp = requests.post(
         f"https://api.linkedin.com/v2/socialActions/{encoded}/comments",
         headers={
@@ -182,17 +205,18 @@ def add_first_comment(access_token: str, post_id: str, person_urn: str, domain: 
             "Content-Type": "application/json",
             "X-Restli-Protocol-Version": "2.0.0",
         },
-        json={"actor": person_urn, "message": {"text": comment_text}}
+        json={"actor": person_urn, "message": {"text": comment_text}},
+        timeout=HTTP_TIMEOUT,
     )
     if resp.status_code == 201:
-        print(f"✓ First comment added")
+        print("✓ First comment added")
     else:
-        print(f"⚠ Comment failed {resp.status_code} — non-critical")
+        print(f"⚠ Comment failed {resp.status_code} {resp.text[:200]} — non-critical")
 
 
 # ── Log ────────────────────────────────────────────────────────────────────────
 
-def log_post(post_data: dict, post_id: str, had_image: bool):
+def log_post(post_data: dict, post_id: str, had_image: bool, image_count: int | None = None):
     path    = "post_history.json"
     history = []
     if os.path.exists(path):
@@ -204,6 +228,7 @@ def log_post(post_data: dict, post_id: str, had_image: bool):
         "format_type": post_data.get("format_type"),
         "domain":      post_data.get("domain"),
         "had_image":   had_image,
+        "image_count": image_count if image_count is not None else (1 if had_image else 0),
         "preview":     post_data["text"][:120] + "...",
     })
     history = history[-90:]
@@ -232,16 +257,27 @@ def main():
     print(f"  Author: {person_urn}")
     print(f"\n--- Preview ---\n{post_data['text'][:200]}...\n")
 
-    # Every post gets an image
-    png_path  = prepare_image(post_data)
-    asset_urn = None
-    if png_path:
-        asset_urn = upload_image(access_token, person_urn, png_path)
-    else:
+    # Every post gets Slide 1; posts that benefit from deeper context also get Slide 2
+    png_paths = prepare_images(post_data)
+    asset_urns = []
+    for path in png_paths:
+        urn = upload_image(access_token, person_urn, path)
+        if urn:
+            asset_urns.append(urn)
+    if not asset_urns:
         print("⚠ No image available — posting text-only")
+    elif len(asset_urns) > 1:
+        print(f"✓ Uploading {len(asset_urns)} images (Slide 1 + Explanation Slide 2)")
 
-    post_id = publish_post(access_token, person_urn, post_data["text"], asset_urn)
-    log_post(post_data, post_id, had_image=asset_urn is not None)
+    post_id = publish_post(
+        access_token,
+        person_urn,
+        post_data["text"],
+        asset_urns,
+        title=post_data.get("infographic", {}).get("title") or domain or "Data Engineering",
+        description=post_data.get("topic") or "Data Engineering Visual",
+    )
+    log_post(post_data, post_id, had_image=bool(asset_urns), image_count=len(asset_urns))
     add_first_comment(access_token, post_id, person_urn, domain)
 
 

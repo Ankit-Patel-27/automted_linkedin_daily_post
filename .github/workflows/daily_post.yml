@@ -2,7 +2,7 @@ name: Daily LinkedIn Post
 
 on:
   schedule:
-    - cron: "0 1 */2 * *"   # 6:00 AM IST every alternate day
+    - cron: "0 1 */5 * *"   # 6:30 AM IST every 5 days (01:00 UTC)
   workflow_dispatch:
 
 permissions:
@@ -16,8 +16,8 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0            # fetch full history so git pull/merge works
-          persist-credentials: true # use GITHUB_TOKEN for pushes
+          fetch-depth: 0
+          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,26 +26,12 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get update -y
-          # Try install up to 3 times to tolerate transient mirror/network issues
-          PACKAGES="libcairo2 libcairo2-dev pkg-config python3-dev"
-          for i in 1 2 3; do
-            sudo apt-get install -y --no-install-recommends $PACKAGES && break || {
-              echo "apt install failed, attempt $i" >&2
-              sudo apt-get -y -f install || true
-              sudo apt-get update -y
-              sleep $((i * 2))
-            }
-          done
-          # If there are still missing packages, attempt a fix-missing install
-          sudo apt-get install -y --fix-missing $PACKAGES || true
           pip install --upgrade pip
-          pip install groq requests matplotlib Pillow
+          pip install -r requirements.txt
 
       - name: Generate post
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          SERPAPI_KEY:  ${{ secrets.SERPAPI_KEY }}
         run: python post_generator.py
 
       - name: Publish to LinkedIn
@@ -65,18 +51,22 @@ jobs:
         run: python notify.py success
         continue-on-error: true
 
-      - name: Commit all logs to repo
+      - name: Commit logs to repo
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add used_topics.json post_history.json analytics_report.json \
-                  token_meta.json WEEKLY_REPORT.md || true
-          git rm --cached FAILURE_REPORT.md 2>/dev/null || true
-          git add -A
+                  token_meta.json WEEKLY_REPORT.md today_post.json \
+                  post_image.png expiry_warning.txt 2>/dev/null || true
+          if [ -f post_image_2.png ]; then
+            git add post_image_2.png
+          else
+            git rm --cached --ignore-unmatch post_image_2.png 2>/dev/null || true
+          fi
+          git rm --cached --ignore-unmatch FAILURE_REPORT.md 2>/dev/null || true
           git diff --staged --quiet || git commit -m "chore: update logs $(date +'%Y-%m-%d')"
-          # Merge remote changes first to avoid push rejection
           git fetch origin "$BRANCH" --depth=1 || true
           git pull --rebase origin "$BRANCH" || true
           git push origin HEAD:"$BRANCH"
@@ -96,7 +86,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add FAILURE_REPORT.md token_meta.json expiry_warning.txt 2>/dev/null || true
           git diff --staged --quiet || git commit -m "chore: failure report $(date +'%Y-%m-%d')"
-          # Merge remote changes first to avoid push rejection
           git fetch origin "$BRANCH" --depth=1 || true
           git pull --rebase origin "$BRANCH" || true
           git push origin HEAD:"$BRANCH"

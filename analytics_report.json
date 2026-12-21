@@ -1,33 +1,21 @@
 {
-  "generated_date": "2026-12-19",
-  "posts_analysed": 16,
+  "generated_date": "2026-12-21",
+  "posts_analysed": 15,
   "total_likes": 0,
   "total_comments": 0,
   "total_shares": 0,
-  "best_format": "open_to_work",
+  "best_format": "concept_explainer",
   "format_avg_scores": {
-    "open_to_work": 0.0,
     "concept_explainer": 0.0,
     "insight": 0.0,
     "tip": 0.0,
     "project_spotlight": 0.0,
     "industry_take": 0.0,
     "myth_vs_reality": 0.0,
+    "open_to_work": 0.0,
     "achievement": 0.0
   },
   "posts": [
-    {
-      "date": "2026-11-19",
-      "post_id": "urn:li:share:7529098627634327552",
-      "format_type": "open_to_work",
-      "domain": "SQL / Analytics Engineering",
-      "had_image": true,
-      "preview": "Currently open to Senior Data Engineer or Data Platform Lead roles in Healthcare/Biotech. I build high-performance SQL l...",
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "impressions": 0
-    },
     {
       "date": "2026-11-21",
       "post_id": "urn:li:share:7529817021488967681",
